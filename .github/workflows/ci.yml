@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  queue: max
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - id: scope
+        name: Select validation scope
+        env:
+          GH_TOKEN: ${{ github.event_name == 'push' && github.token || '' }}
+          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TURBO_SCM_HEAD: ${{ github.sha }}
+        run: |
+          if ! git merge-base --is-ancestor "$TURBO_SCM_BASE" "$TURBO_SCM_HEAD" 2>/dev/null; then
+            echo 'No comparable base commit. Running all tasks.'
+            exit 0
+          fi
+          if [ "$GITHUB_EVENT_NAME" = 'push' ]; then
+            previous_successes=$(gh api --method GET \
+              "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs" \
+              -f branch=main -f event=push -f status=success -f head_sha="$TURBO_SCM_BASE" \
+              -f per_page=1 --jq .total_count) || previous_successes=0
+            if ! [ "$previous_successes" -gt 0 ] 2>/dev/null; then
+              echo 'No successful CI run for the previous main commit. Running all tasks.'
+              exit 0
+            fi
+          fi
+          echo 'affected=true' >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: |
+          npm install --global corepack@0.37.0
+          corepack enable pnpm
+          pnpm install --frozen-lockfile
+
+      - name: Lint shared configuration
+        run: pnpm lint:root
+
+      - name: Validate packages
+        env:
+          AFFECTED: ${{ steps.scope.outputs.affected }}
+          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TURBO_SCM_HEAD: ${{ github.sha }}
+        run: |
+          if [ "$AFFECTED" = 'true' ]; then
+            pnpm exec turbo run lint type-check test build --affected
+          else
+            pnpm exec turbo run lint type-check test build
+          fi
+
+      - name: Build Storybook for Pages
+        if: github.event_name == 'push'
+        run: pnpm exec turbo run build --filter=@glibs/storybook
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: apps/storybook/storybook-static
+
+  deploy:
+    name: Deploy Storybook
+    if: github.event_name == 'push'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: main
+        name: Check main is still current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main_sha=$(gh api "repos/${GITHUB_REPOSITORY}/branches/main" --jq .commit.sha)
+          if [ "$main_sha" = "$GITHUB_SHA" ]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'A newer commit is on main. Skipping this deployment.'
+          fi
+
+      - id: pages
+        if: steps.main.outputs.current == 'true'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
