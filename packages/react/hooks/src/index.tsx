@@ -1,1 +1,1 @@
-export * from './previous';
+export * from './previous/index.js';

@@ -9,5 +9,4 @@ module.exports = {
   arrowParens: 'always',
   bracketSpacing: true,
   jsxSingleQuote: false,
-  jsxBracketSameLine: false,
 };

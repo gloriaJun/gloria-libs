@@ -1,11 +1,6 @@
 {
   "extends": "../tsconfig.react.base.json",
-  "compilerOptions": {
-    // "baseUrl": ".",
-    // "rootDir": "./src",
-    // "outDir": "./dist",
-    // "allowJs": true,
-    // "jsx": "react"
-  }
-  // "include": ["src", "../storybook/utils/constants.ts"]
+  "include": [
+    "src"
+  ]
 }

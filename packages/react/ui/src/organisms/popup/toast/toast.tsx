@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { ToastContainer, ToastContent, ToastMessage } from './style';
+import '../../../styles/tailwind.css';
 
 export interface IToastContentProps {
   id: string;
@@ -13,7 +13,11 @@ export interface IToastProps {
   removeToast: (id: string) => void;
 }
 
-export default function Toast({ toastList, duration, ...props }: IToastProps) {
+export default function Toast({
+  toastList,
+  duration,
+  removeToast,
+}: IToastProps) {
   const [list, setList] = useState<Array<IToastContentProps>>([]);
 
   useEffect(() => {
@@ -25,22 +29,25 @@ export default function Toast({ toastList, duration, ...props }: IToastProps) {
       const length = list.length;
 
       if (length > 0) {
-        props.removeToast(toastList[length - 1].id);
+        removeToast(toastList[length - 1].id);
       }
     }, duration);
 
     return () => {
       clearInterval(interval);
     };
-  }, [duration, list, toastList]);
+  }, [duration, list, removeToast, toastList]);
 
   return (
-    <ToastContainer id="toast-container">
+    <div id="toast-container" className="fixed z-50 w-4/5 bottom-0 mb-3">
       {list.map((item) => (
-        <ToastContent key={item.id}>
-          <ToastMessage>{item.message}</ToastMessage>
-        </ToastContent>
+        <div
+          key={item.id}
+          className="relative w-full bg-green-300 text-gray-800 rounded-sm items-center mt-2 py-1 px-4"
+        >
+          <p className="leading-tight">{item.message}</p>
+        </div>
       ))}
-    </ToastContainer>
+    </div>
   );
 }

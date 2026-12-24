@@ -1,1 +1,1 @@
-export * from './isTrue';
+export * from './isTrue.js';

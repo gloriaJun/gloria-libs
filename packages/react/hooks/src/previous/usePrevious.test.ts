@@ -1,4 +1,6 @@
-import { renderHook, act } from '@testing-library/react-hooks';
+// @vitest-environment jsdom
+
+import { renderHook } from '@testing-library/react';
 
 import { usePrevious } from './usePrevious';
 
@@ -11,19 +13,19 @@ describe('usePrevious', () => {
     const value = { foo: 'bar' };
     const { result } = renderHook(() => usePrevious(value));
 
-    expect(result.current).toEqual(value);
+    expect(result.current).toBe(value);
   });
 
   it('should be return the changing value', () => {
     const value = { foo: 'bar' };
     const newValue = { foo: 'baz' };
-    const { result } = renderHook(() => usePrevious(value));
-
-    expect(result.current).toEqual(value);
-
-    act(() => {
-      value.foo = newValue.foo;
+    const { result, rerender } = renderHook(usePrevious, {
+      initialProps: value,
     });
-    expect(result.current).toEqual(newValue);
+
+    rerender(newValue);
+    expect(result.current).toBe(value);
+    rerender({ foo: 'qux' });
+    expect(result.current).toBe(newValue);
   });
 });

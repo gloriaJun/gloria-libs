@@ -20,7 +20,7 @@ describe('length', () => {
       expect(length('798.')).toBe(4);
     });
 
-    it(`length('798.', /\./) = 3`, () => {
+    it(`length('798.', /\\./) = 3`, () => {
       expect(length('798.', /\./)).toBe(3);
     });
 

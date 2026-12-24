@@ -1,10 +1,4 @@
 module.exports = {
-  '*.{js,jsx,ts,tsx}': ['eslint --fix', 'prettier --write', 'git add'],
-  '*.{ts,tsx}': [
-    () => 'tsc --skipLibCheck --noEmit',
-    'eslint --fix',
-    'prettier --write',
-    'git add',
-  ],
-  '{*.{json,md}}': ['prettier --write', 'git add'],
+  '*.{js,mjs,cjs,ts,mts,tsx}': ['eslint --fix', 'prettier --write'],
+  '*.{json,md,yaml,yml}': 'prettier --write',
 };

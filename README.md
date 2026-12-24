@@ -1,16 +1,24 @@
 # gloria-libs
 
-This repo for developing my shared libraries.
+A workspace for the Utility, Logger, React Hooks, and React UI libraries.
 
-## What Included?
+## Development
 
-- react
-  - react hooks
-  - react ui component
-- utility
+Use the Node version in `.node-version`. Install Corepack and enable its pnpm shim. Corepack reads the pnpm version from `package.json`.
 
-### React
+```sh
+npm install --global corepack@0.37.0
+corepack enable pnpm
+pnpm install --frozen-lockfile
+```
 
-You can check the library from https://gloriaJun.github.io/gloria-libs
+Run the library checks and build from the repository root.
 
-### Utility
+```sh
+pnpm lint
+pnpm type-check
+pnpm test
+pnpm build
+```
+
+Library guides and examples are available in [Storybook](https://gloriaJun.github.io/gloria-libs/).
