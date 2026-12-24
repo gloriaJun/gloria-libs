@@ -46,7 +46,14 @@ jobs:
               exit 0
             fi
           fi
-          echo 'affected=true' >> "$GITHUB_OUTPUT"
+          changed_files=$(git diff --name-only --no-renames "$TURBO_SCM_BASE" "$TURBO_SCM_HEAD")
+          if [ -n "$changed_files" ] && git diff --quiet --no-renames "$TURBO_SCM_BASE" "$TURBO_SCM_HEAD" -- . \
+            ':(exclude,glob)packages/**/docs/**/*.mdx' \
+            ':(exclude,glob)packages/**/src/**/*.mdx'; then
+            echo 'validation=storybook' >> "$GITHUB_OUTPUT"
+          else
+            echo 'validation=affected' >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -60,22 +67,23 @@ jobs:
           pnpm install --frozen-lockfile
 
       - name: Lint shared configuration
+        if: steps.scope.outputs.validation != 'storybook'
         run: pnpm lint:root
 
       - name: Validate packages
         env:
-          AFFECTED: ${{ steps.scope.outputs.affected }}
+          VALIDATION: ${{ steps.scope.outputs.validation }}
           TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           TURBO_SCM_HEAD: ${{ github.sha }}
         run: |
-          if [ "$AFFECTED" = 'true' ]; then
-            pnpm exec turbo run lint type-check test build --affected
-          else
-            pnpm exec turbo run lint type-check test build
-          fi
+          case "$VALIDATION" in
+            storybook) pnpm exec turbo run build --filter=@glibs/storybook ;;
+            affected) pnpm exec turbo run lint type-check test build --affected ;;
+            *) pnpm exec turbo run lint type-check test build ;;
+          esac
 
       - name: Build Storybook for Pages
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.scope.outputs.validation != 'storybook'
         run: pnpm exec turbo run build --filter=@glibs/storybook
 
       - name: Upload Pages artifact

@@ -3,6 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
+      "dependsOn": [],
       "passThroughEnv": ["STORYBOOK_DISABLE_TELEMETRY"],
       "inputs": [
         "$TURBO_DEFAULT$",
@@ -12,7 +13,6 @@
       "outputs": ["storybook-static/**"]
     },
     "dev": {
-      "dependsOn": ["^build"],
       "passThroughEnv": ["STORYBOOK_DISABLE_TELEMETRY"],
       "cache": false,
       "persistent": true
