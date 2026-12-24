@@ -21,4 +21,6 @@ pnpm test
 pnpm build
 ```
 
-Library guides and examples are available in [Storybook](https://gloriaJun.github.io/gloria-libs/).
+## Library guides
+
+Run `pnpm storybook` to open the Utility, Logger, React Hooks, and React UI guides locally. The published guides are available in [Storybook](https://gloriaJun.github.io/gloria-libs/).

@@ -1,0 +1,21 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Logger/Overview" />
+
+# Logger
+
+`@glibs/logger` writes messages to the console at or above the configured level. The default level is `info`.
+
+## Use in a workspace package
+
+```sh
+pnpm add '@glibs/logger@workspace:*'
+```
+
+```ts
+import { Logger } from '@glibs/logger';
+
+const logger = new Logger('warn');
+logger.info('This message is below the configured level');
+logger.warn('The request took longer than expected');
+```

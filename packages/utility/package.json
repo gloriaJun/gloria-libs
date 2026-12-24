@@ -25,6 +25,9 @@
   "dependencies": {
     "grapheme-splitter": "1.0.4"
   },
+  "devDependencies": {
+    "@storybook/addon-docs": "11.1.0"
+  },
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {

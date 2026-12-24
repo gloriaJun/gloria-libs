@@ -18,6 +18,7 @@
     "test": "turbo run test",
     "test:util": "turbo run test --filter=@glibs/utility",
     "test:logger": "turbo run test --filter=@glibs/logger",
+    "storybook": "turbo run dev --filter=@glibs/storybook",
     "prepare": "husky"
   },
   "devDependencies": {

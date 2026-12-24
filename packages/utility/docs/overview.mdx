@@ -1,0 +1,20 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Utility/Overview" />
+
+# Utility
+
+`@glibs/utility` provides helpers for numbers, strings, objects, booleans, and images.
+
+## Use in a workspace package
+
+```sh
+pnpm add '@glibs/utility@workspace:*'
+```
+
+```ts
+import { sum, toFormatNumber } from '@glibs/utility';
+
+const total = sum(1200, '50');
+toFormatNumber(total); // "1,250.00"
+```

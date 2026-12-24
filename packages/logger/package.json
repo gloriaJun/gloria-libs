@@ -26,6 +26,9 @@
   "dependencies": {
     "@glibs/utility": "workspace:*"
   },
+  "devDependencies": {
+    "@storybook/addon-docs": "11.1.0"
+  },
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
