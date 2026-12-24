@@ -5,8 +5,11 @@ import { uuid } from '@glibs/utility';
 import Toast, { type IToastContentProps } from './toast';
 
 const maxToastCount = 3;
+
 const queue: IToastContentProps[] = [];
+
 let containerDomNode: HTMLElement;
+
 let toastRoot: Root | undefined;
 
 function createContainer(): void {
@@ -25,6 +28,7 @@ function removeToast(id?: string): void {
   const toastListItem = id
     ? queue.findIndex((obj) => obj.id === id)
     : queue.length - 1;
+
   queue.splice(toastListItem, 1);
 
   if (queue.length > 0) {
@@ -53,16 +57,10 @@ function mount(props: IToastContentProps): void {
   if (!toastRoot) {
     createContainer();
   }
+
   createToast(props);
 }
 
 export const toast = (message: string): void => {
-  const props = Object.assign(
-    typeof message === 'string' ? { message } : message,
-    {
-      id: uuid(),
-    },
-  );
-
-  mount(props);
+  mount({ message, id: uuid() });
 };

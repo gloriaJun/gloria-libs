@@ -7,6 +7,7 @@ const toSnakeCase = (val: string) => {
 
   return val?.match(re)?.join('_') || '';
 };
+
 export const toUpperSnakeCase = (val: string) => {
   return toSnakeCase(val).toUpperCase();
 };

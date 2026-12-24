@@ -19,6 +19,7 @@ describe('usePrevious', () => {
   it('should be return the changing value', () => {
     const value = { foo: 'bar' };
     const newValue = { foo: 'baz' };
+
     const { result, rerender } = renderHook(usePrevious, {
       initialProps: value,
     });

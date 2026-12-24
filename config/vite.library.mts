@@ -3,11 +3,15 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 const root = process.cwd();
+
 const manifest = JSON.parse(
   readFileSync(resolve(root, 'package.json'), 'utf8'),
 );
+
 const tsEntry = resolve(root, 'src/index.ts');
+
 const entry = existsSync(tsEntry) ? tsEntry : resolve(root, 'src/index.tsx');
+
 const dependencies = Object.keys({
   ...manifest.dependencies,
   ...manifest.peerDependencies,
