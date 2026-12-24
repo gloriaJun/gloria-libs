@@ -3,34 +3,41 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "yarn run build:css",
-    "build": "webpack",
-    "build:css": "postcss src/styles/tailwind.css -o src/styles/main.css"
+    "lint": "eslint src",
+    "type-check": "tsc --noEmit",
+    "build": "vite build --config ../../../config/vite.library.mts && tsc --project tsconfig.build.json"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
-  "peerDependencies": {},
   "devDependencies": {
-    "@emotion/core": "^11.0.0",
-    "@emotion/styled": "^11.0.0",
-    "@glibs/react-storybook": "*",
-    "postcss-cli": "^8.3.1"
+    "@storybook/addon-docs": "11.1.0",
+    "@storybook/react": "11.1.0",
+    "@types/react": "19.3.4",
+    "react": "19.3.1",
+    "@types/react-dom": "19.3.0",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5"
   },
   "dependencies": {
-    "@glibs/utility": "*",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "tailwindcss": "^2.0.2",
-    "twin.macro": "^2.0.8"
-  }
+    "@glibs/utility": "workspace:*"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./style.css": {
+      "types": "./style.css.d.ts",
+      "default": "./dist/style.css"
+    }
+  },
+  "files": [
+    "dist",
+    "style.css.d.ts"
+  ]
 }

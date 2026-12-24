@@ -1,28 +1,22 @@
-import React, { useCallback, useState } from 'react';
-
-import { Meta } from '@storybook/react/types-6-0';
-
-import { rootCategory } from '@glibs/react-storybook';
+import type { Meta, StoryObj } from '@storybook/react';
+import { useCallback, useState } from 'react';
 
 import { usePrevious } from './usePrevious';
 
-export default {
-  title: `${rootCategory.hooks}/usePrevious`,
-  // component: useScrollPosition,
-  parameters: {},
-  argTypes: {},
-} as Meta;
+const meta = { title: 'React Hooks/usePrevious' } satisfies Meta;
 
-export const Default = () => {
+export default meta;
+
+function UsePreviousExample() {
   const [number, SetNumber] = useState(0);
   const prevNumber = usePrevious(number);
 
   const handleIncrement = useCallback(() => {
-    SetNumber((v) => ++v);
+    SetNumber((v) => v + 1);
   }, [SetNumber]);
 
   const handleDecrement = useCallback(() => {
-    SetNumber((v) => --v);
+    SetNumber((v) => v - 1);
   }, [SetNumber]);
 
   return (
@@ -35,4 +29,8 @@ export const Default = () => {
       <button onClick={handleDecrement}>Decrement (-1)</button>
     </main>
   );
+}
+
+export const Default: StoryObj<typeof meta> = {
+  render: () => <UsePreviousExample />,
 };

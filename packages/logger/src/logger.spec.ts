@@ -16,31 +16,22 @@ describe('Logger', () => {
     const logger = new Logger('info');
     const log = logger.info;
 
-    beforeEach(() => {
-      jest.spyOn(global.console, 'info');
-    });
-
     it(`simple string message`, () => {
       const msg = 'logging message';
-      expect(log(msg)).not.toBe(msg);
+      const info = vi.spyOn(console, 'info');
+      log(msg);
+      expect(info).toHaveBeenCalledWith(msg);
     });
   });
 
   describe('should be call by the log level', () => {
     const msg = 'message';
 
-    beforeEach(() => {
-      jest.spyOn(global.console, 'trace');
-      jest.spyOn(global.console, 'debug');
-      jest.spyOn(global.console, 'info');
-      jest.spyOn(global.console, 'warn');
-      jest.spyOn(global.console, 'error');
-    });
-
     it(`[trace] should be call the trace logging`, () => {
       const logger = new Logger('trace');
+      const trace = vi.spyOn(console, 'trace');
       logger.trace(msg);
-      expect(console.trace).toBeCalled();
+      expect(trace).toHaveBeenCalled();
     });
 
     describe('should be call by the log level', () => {
@@ -48,14 +39,16 @@ describe('Logger', () => {
 
       it(`[debug] should be not call the trace logging`, () => {
         const logger = new Logger(level);
+        const trace = vi.spyOn(console, 'trace');
         logger.trace(msg);
-        expect(console.trace).not.toBeCalled();
+        expect(trace).not.toHaveBeenCalled();
       });
 
       it(`[debug] should be call the debug logging`, () => {
         const logger = new Logger(level);
+        const debug = vi.spyOn(console, 'debug');
         logger.debug(msg);
-        expect(console.debug).toBeCalled();
+        expect(debug).toHaveBeenCalled();
       });
     });
 

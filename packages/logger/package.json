@@ -6,7 +6,6 @@
   "homepage": "https://github.com/gloriaJun/gloria-libs#readme",
   "license": "MIT",
   "main": "./dist/index.js",
-  "typings": "./dist/index.d.ts",
   "files": [
     "dist"
   ],
@@ -18,12 +17,24 @@
     "url": "https://github.com/gloriaJun/gloria-libs/issues"
   },
   "scripts": {
-    "start": "webpack --watch --mode=development",
-    "build": "webpack --mode=production",
-    "build:doc": "typedoc",
-    "test": "jest --verbose --colors"
+    "lint": "eslint src",
+    "type-check": "tsc --noEmit",
+    "build": "vite build --config ../../config/vite.library.mts && tsc --project tsconfig.build.json",
+    "test": "vitest run --config ../../config/vitest.config.mts",
+    "start": "vite build --watch --config ../../config/vite.library.mts"
   },
   "dependencies": {
-    "@glibs/utility": "*"
+    "@glibs/utility": "workspace:*"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "11.1.0"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   }
 }

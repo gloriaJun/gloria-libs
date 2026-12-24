@@ -1,1 +1,1 @@
-export * from './resizeImageToBlob';
+export * from './resizeImageToBlob.js';

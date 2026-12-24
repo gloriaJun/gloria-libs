@@ -1,16 +1,13 @@
-import React, { useState } from 'react';
-
-import { Meta } from '@storybook/react/types-6-0';
-
-import { componentsCategory } from '@glibs/react-storybook';
+import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
 
 import { toast } from '.';
 
-export default {
-  title: `${componentsCategory.organisms}/Toast`,
-} as Meta;
+const meta = { title: 'React UI/Toast' } satisfies Meta;
 
-export const basic = () => {
+export default meta;
+
+function ToastExample() {
   const [count, setCount] = useState(0);
 
   const handleClick = () => {
@@ -21,4 +18,8 @@ export const basic = () => {
   };
 
   return <button onClick={handleClick}>Click</button>;
+}
+
+export const basic: StoryObj<typeof meta> = {
+  render: () => <ToastExample />,
 };
