@@ -1,0 +1,37 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as BottomSheetStories from "./bottom-sheet.stories";
+
+<Meta of={BottomSheetStories} />
+
+# BottomSheet
+
+화면 아래에 열리는 범용 modal dialog. 제목은 필수이며, 본문만 스크롤된다.
+
+<Canvas of={BottomSheetStories.Default} />
+
+## 기본형
+
+```tsx
+import { BottomSheet } from "@glibs/react-ui/bottom-sheet";
+
+<BottomSheet open={open} onOpenChange={setOpen} title="필터 설정" footer={<button>적용</button>}>
+  {filters}
+</BottomSheet>;
+```
+
+## 조합형
+
+```tsx
+<BottomSheet.Root open={open} onOpenChange={setOpen}>
+  <BottomSheet.Header>
+    <BottomSheet.Title>필터 설정</BottomSheet.Title>
+    <BottomSheet.Close aria-label="닫기" />
+  </BottomSheet.Header>
+  <BottomSheet.Body>{filters}</BottomSheet.Body>
+  <BottomSheet.Footer><button type="button" onClick={() => setOpen(false)}>닫기</button></BottomSheet.Footer>
+</BottomSheet.Root>
+```
+
+`footer`는 고정 영역이다. 긴 본문은 `LongContent`, 상태 변경은 `Interactive` story에서 확인한다.
+
+<Controls />

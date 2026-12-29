@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Theming/Overview" />
+
+# Theming
+
+`data-theme`은 색상 팔레트를, `data-color-scheme`은 밝기를 정한다. 앱 전체에는 `html`, 화면 일부에는 해당 영역의 상위 요소에 속성을 지정한다. 아래 예제에서는 앱이 OS 설정을 따르고 미리보기 영역만 Pink 다크 모드를 사용한다.
+
+```html
+<html data-theme="lavender" data-color-scheme="system">
+  <body>
+    <section data-theme="pink" data-color-scheme="dark">미리보기</section>
+  </body>
+</html>
+```
+
+기본값은 Lavender와 시스템 색상 모드다. 특정 모드를 유지하려면 `light` 또는 `dark`로 지정한다.
+CSS의 `light-dark()`가 요소의 `color-scheme`에 따라 값을 고른다.
+
+## 서비스 테마
+
+`@glibs/styles/tokens.css`를 불러온 뒤 앱이 소유한 테마 이름에 CSS 변수를 정의한다. 아래 예제는 `data-theme="mint"` 영역의 강조색을 바꾼다.
+
+```css
+@import '@glibs/styles/tokens.css';
+
+[data-theme="mint"] {
+  --gl-accent: light-dark(#a7edd2, #80d6b6);
+  --gl-accent-foreground: #12372a;
+  --gl-accent-hover: light-dark(#8adebd, #a7edd2);
+  --gl-accent-soft: light-dark(#e0faf0, #153e31);
+  --gl-accent-soft-foreground: light-dark(#195939, #a7edd2);
+}
+```
+
+지정하지 않은 색상은 상위 테마에서 상속한다. 컴포넌트의 내부 클래스에 의존하지 않고 같은 영역의 버튼, 선택 상태, 포커스 링을 함께 조정할 수 있다.
+개별 컴포넌트에만 적용할 변수는 각 컴포넌트 가이드에서 확인한다.

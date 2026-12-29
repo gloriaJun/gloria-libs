@@ -1,0 +1,6 @@
+@reference "tailwindcss/theme.css";
+
+.ui-button {
+  all: unset;
+  @apply box-border inline-flex items-center justify-center gap-[6px] h-(--ui-h) rounded-(--ui-radius) cursor-pointer;
+}

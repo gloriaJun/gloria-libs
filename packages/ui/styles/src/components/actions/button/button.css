@@ -1,0 +1,125 @@
+@import "../../../tokens.css";
+@import "./button-layout.generated.css";
+
+/*
+ * Button. Input과 같은 높이·반경비율·포커스 링 토큰을 쓴다 - 한 줄에 놓았을 때
+ * 두 컨트롤의 모서리와 baseline이 맞는 것이 이 패키지가 주는 실제 이득이다.
+ */
+.ui-button {
+  --ui-h: var(--ui-h-md);
+  --ui-radius: calc(var(--ui-h) * var(--ui-radius-ratio));
+
+  padding-inline: calc(var(--ui-pad-x) + 6px);
+  border: var(--ui-stroke-w) solid transparent;
+  font-family: var(--ui-font-ui);
+  font-size: var(--ui-size-control);
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+.ui-button[data-size="sm"] {
+  --ui-h: var(--ui-h-sm);
+  font-size: 13px;
+}
+.ui-button[data-size="lg"] {
+  --ui-h: var(--ui-h-lg);
+}
+
+.ui-button[data-color="accent"] {
+  --ui-button-bg: var(--gl-accent);
+  --ui-button-ink: var(--gl-accent-foreground);
+  --ui-button-hover: var(--gl-accent-hover);
+  --ui-button-active: var(--gl-accent-active);
+  --ui-button-soft: var(--gl-accent-soft);
+  --ui-button-label: var(--gl-accent-soft-foreground);
+}
+.ui-button[data-color="default"] {
+  --ui-button-bg: var(--gl-default);
+  --ui-button-ink: var(--gl-default-foreground);
+  --ui-button-hover: var(--gl-default-hover);
+  --ui-button-active: var(--gl-default-active);
+  --ui-button-soft: var(--gl-default-soft);
+  --ui-button-label: var(--gl-default-soft-foreground);
+}
+.ui-button[data-color="success"] {
+  --ui-button-bg: var(--gl-success);
+  --ui-button-ink: var(--gl-success-foreground);
+  --ui-button-hover: var(--gl-success-hover);
+  --ui-button-active: var(--gl-success-active);
+  --ui-button-soft: var(--gl-success-soft);
+  --ui-button-label: var(--gl-success-soft-foreground);
+}
+.ui-button[data-color="warning"] {
+  --ui-button-bg: var(--gl-warning);
+  --ui-button-ink: var(--gl-warning-foreground);
+  --ui-button-hover: var(--gl-warning-hover);
+  --ui-button-active: var(--gl-warning-active);
+  --ui-button-soft: var(--gl-warning-soft);
+  --ui-button-label: var(--gl-warning-soft-foreground);
+}
+.ui-button[data-color="danger"] {
+  --ui-button-bg: var(--gl-danger);
+  --ui-button-ink: var(--gl-danger-foreground);
+  --ui-button-hover: var(--gl-danger-hover);
+  --ui-button-active: var(--gl-danger-active);
+  --ui-button-soft: var(--gl-danger-soft);
+  --ui-button-label: var(--gl-danger-soft-foreground);
+}
+
+.ui-button[data-variant="solid"] {
+  background: var(--ui-button-bg, var(--ui-solid-bg));
+  color: var(--ui-button-ink, var(--ui-solid-ink));
+}
+.ui-button[data-variant="solid"]:hover:not(:disabled) {
+  background: var(--ui-button-hover, var(--ui-solid-bg-hover));
+}
+
+.ui-button[data-variant="solid"]:active:not(:disabled) {
+  background: var(--ui-button-active, var(--gl-accent-active));
+}
+
+.ui-button[data-variant="outline"] {
+  background: var(--ui-control-bg);
+  border-color: var(--ui-button-label, var(--ui-stroke-strong));
+  color: var(--ui-button-label, var(--ui-text));
+}
+.ui-button[data-variant="outline"]:hover:not(:disabled) {
+  background: var(--ui-button-soft, var(--ui-fill));
+}
+
+.ui-button[data-variant="ghost"] {
+  background: none;
+  color: var(--ui-button-label, var(--ui-text-dim));
+}
+.ui-button[data-variant="ghost"]:hover:not(:disabled) {
+  background: var(--ui-button-soft, var(--ui-fill));
+  color: var(--ui-button-label, var(--ui-text));
+}
+
+.ui-button:focus-visible {
+  outline: var(--ui-focus-w) solid var(--ui-focus-color);
+  outline-offset: var(--ui-focus-offset);
+}
+.ui-button:disabled {
+  background: var(--ui-disabled-bg);
+  border-color: transparent;
+  color: var(--ui-disabled-ink);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button {
+    transition: none;
+  }
+}
+
+/* ── iconOnly ──────────────────────────────────────────────
+ * 정사각. 폭을 높이 토큰에서 가져오므로 size를 바꿔도 정사각이 유지된다.
+ */
+.ui-button[data-icon-only="true"] {
+  width: var(--ui-h);
+  padding-inline: 0;
+}

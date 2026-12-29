@@ -1,0 +1,72 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as CheckboxStories from "./checkbox.stories";
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+Base UI Checkbox.Root와 숨긴 네이티브 `<input type="checkbox">`를 쓰는 체크박스.
+
+<Canvas of={CheckboxStories.Playground} />
+
+## 기본형
+
+```jsx
+import { Checkbox } from "@glibs/react-ui/checkbox";
+
+<Checkbox>원팬</Checkbox>;
+```
+
+## 조합형
+
+```tsx
+<Checkbox.Root defaultChecked>
+  <Checkbox.Box><Checkbox.Indicator /></Checkbox.Box>
+  <Checkbox.Label>즐겨찾기에 추가</Checkbox.Label>
+</Checkbox.Root>
+```
+
+## 사용 지침
+
+- 하나만 고르는 자리는 라디오, 즉시 적용되는 설정은 스위치다.
+- `onCheckedChange(checked, details)`로 체크 상태를 받는다. 제어 입력은 `checked`와 함께 쓴다.
+- 전달한 `ref`는 Base UI Root의 숨긴 네이티브 input을 가리킨다.
+- `indeterminate`는 체크 여부와 독립이며 native input의 DOM 프로퍼티에도 반영된다.
+- 기본 체크 표시는 CSS로 그린다. 바꾸려면 `indicator`에 노드를 넘긴다.
+- Base UI Root가 접근성 트리의 checkbox이며, 숨긴 input은 폼 제출을 맡는다.
+
+## 예제
+
+### 상태
+
+<Canvas of={CheckboxStories.StateMatrix} />
+
+### 부분선택
+
+<Canvas of={CheckboxStories.Interactive} />
+
+## API
+
+<Controls of={CheckboxStories.Playground} />
+
+### 데이터 속성
+
+`.ui-checkbox`에 붙는다.
+
+| Attribute       | Value                  |
+| --------------- | ---------------------- |
+| `data-size`     | `md` · `lg`            |
+| `data-disabled` | `disabled`일 때 `true` |
+
+`.ui-checkbox__box`의 상태는 Base UI 속성이 나타낸다.
+
+| 조건                              | 결과                                                     |
+| --------------------------------- | -------------------------------------------------------- |
+| `data-checked`                    | 상자가 `--ui-accent`로 채워지고 표시가 보인다            |
+| `data-indeterminate`              | 표시가 체크 대신 가로 막대가 되고 `aria-checked="mixed"` |
+| `:focus-visible`                  | 상자에 포커스 링                                         |
+| `data-disabled`                   | 상자가 `--ui-disabled-bg`                                |
+
+### CSS 변수
+
+상자 반경은 `calc(18px * var(--ui-radius-ratio))`다. 공통 색상과 앱별 재정의 방법은 **Theming**을 참고한다.

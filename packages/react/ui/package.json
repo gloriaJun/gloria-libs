@@ -1,15 +1,15 @@
 {
   "name": "@glibs/react-ui",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
   "scripts": {
     "lint": "eslint src",
     "type-check": "tsc --noEmit",
-    "build": "vite build --config ../../../config/vite.library.mts && tsc --project tsconfig.build.json"
+    "build": "tsc --project tsconfig.build.json",
+    "test": "vitest run"
   },
   "peerDependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@storybook/addon-docs": "11.1.0",
@@ -18,10 +18,16 @@
     "react": "19.3.1",
     "@types/react-dom": "19.3.0",
     "react-dom": "19.3.1",
-    "tailwindcss": "4.3.5"
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/user-event": "14.6.6",
+    "storybook": "11.1.0"
   },
   "dependencies": {
-    "@glibs/utility": "workspace:*"
+    "@base-ui/react": "1.7.0",
+    "@glibs/ui-core": "workspace:*",
+    "@glibs/styles": "workspace:*"
   },
   "type": "module",
   "main": "./dist/index.js",
@@ -33,11 +39,68 @@
     },
     "./style.css": {
       "types": "./style.css.d.ts",
-      "default": "./dist/style.css"
+      "default": "./src/styles/tailwind.css"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "default": "./dist/theme/index.js"
+    },
+    "./button": {
+      "types": "./dist/components/actions/button/index.d.ts",
+      "default": "./dist/components/actions/button/index.js"
+    },
+    "./input": {
+      "types": "./dist/components/forms/input/index.d.ts",
+      "default": "./dist/components/forms/input/index.js"
+    },
+    "./textarea": {
+      "types": "./dist/components/forms/textarea/index.d.ts",
+      "default": "./dist/components/forms/textarea/index.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/forms/checkbox/index.d.ts",
+      "default": "./dist/components/forms/checkbox/index.js"
+    },
+    "./select": {
+      "types": "./dist/components/forms/select/index.d.ts",
+      "default": "./dist/components/forms/select/index.js"
+    },
+    "./search-bar": {
+      "types": "./dist/components/forms/search-bar/index.d.ts",
+      "default": "./dist/components/forms/search-bar/index.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/navigation/pagination/index.d.ts",
+      "default": "./dist/components/navigation/pagination/index.js"
+    },
+    "./tag": {
+      "types": "./dist/components/data-display/tag/index.d.ts",
+      "default": "./dist/components/data-display/tag/index.js"
+    },
+    "./chatbot-popup": {
+      "types": "./dist/components/overlays/chatbot-popup/index.d.ts",
+      "default": "./dist/components/overlays/chatbot-popup/index.js"
+    },
+    "./bottom-sheet": {
+      "types": "./dist/components/overlays/bottom-sheet/index.d.ts",
+      "default": "./dist/components/overlays/bottom-sheet/index.js"
+    },
+    "./toast": {
+      "types": "./dist/components/overlays/toast/index.d.ts",
+      "default": "./dist/components/overlays/toast/index.js"
+    },
+    "./portal": {
+      "types": "./dist/components/utilities/portal/index.d.ts",
+      "default": "./dist/components/utilities/portal/index.js"
     }
   },
   "files": [
     "dist",
-    "style.css.d.ts"
-  ]
+    "style.css.d.ts",
+    "src/styles/tailwind.css"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
 }

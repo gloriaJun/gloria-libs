@@ -1,0 +1,36 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ThemeStories from './theme-provider.stories';
+
+<Meta of={ThemeStories} />
+
+# ThemeProvider
+
+부분 테마가 필요하면 해당 영역만 `ThemeProvider`로 감싼다. 가장 가까운 Provider의 값을 `useTheme()`으로 읽고 변경할 수 있다.
+
+<Canvas of={ThemeStories.ScopedTheme} />
+
+```tsx
+'use client';
+
+import { Button } from '@glibs/react-ui/button';
+import { ThemeProvider, useTheme } from '@glibs/react-ui/theme';
+
+function ThemeSwitch() {
+  const { theme, setTheme } = useTheme();
+  const next = theme === 'pink' ? 'lavender' : 'pink';
+  return <Button onClick={() => setTheme(next)}>{next} 테마로 전환</Button>;
+}
+
+export function Settings() {
+  return (
+    <ThemeProvider defaultTheme="lavender" defaultColorScheme="system">
+      <ThemeSwitch />
+    </ThemeProvider>
+  );
+}
+```
+
+- 초기값만 지정하려면 `defaultTheme`과 `defaultColorScheme`을 쓴다.
+- 앱에서 값을 관리하려면 `theme`, `onThemeChange`와 `colorScheme`, `onColorSchemeChange`를 함께 지정한다. 콜백에서 앱의 상태를 갱신해야 변경이 반영된다.
+- `Portal`과 `useToast()`는 Provider 영역의 테마를 따른다. 전역 함수 `toast()`는 문서의 테마를 따른다.
+- 앱에서 별도로 정의한 테마는 `theme`에 해당 CSS의 `data-theme` 값을 지정한다. 선택값 저장과 초기화는 앱에서 처리한다.

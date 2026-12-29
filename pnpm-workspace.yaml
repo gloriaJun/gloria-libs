@@ -3,6 +3,8 @@ packages:
   - packages/logger
   - packages/react/hooks
   - packages/react/ui
+  - packages/ui/core
+  - packages/ui/styles
   - packages/utility
 minimumReleaseAgeExclude:
   - '@rolldown/binding-android-arm-eabi@1.6.0'

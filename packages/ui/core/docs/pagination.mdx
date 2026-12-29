@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="UI Core/Pagination" />
+
+# Pagination
+
+`@glibs/ui-core/pagination`은 React와 DOM 없이 페이지 목록과 이동 대상을 계산합니다.
+페이지 번호는 1부터 시작합니다. URL 변경과 데이터 조회는 호출하는 앱에서 처리합니다.
+
+```ts
+import { getPaginationItems, getPaginationTarget } from '@glibs/ui-core/pagination';
+
+const items = getPaginationItems(6, 12);
+// 1 … 5 6 7 … 12
+const next = getPaginationTarget(6, 12, 'next'); // 7
+const previous = getPaginationTarget(1, 12, 'previous'); // null
+```
+
+7쪽까지는 모든 번호를 표시합니다. 8쪽부터는 양 끝과 현재 쪽 주변을 남깁니다.
+`PaginationItem`의 `type`으로 페이지 번호(`page`)와 생략 표시(`ellipsis`)를 구분합니다.
+현재 쪽이나 전체 쪽수가 유효하지 않으면 빈 배열을 반환합니다.
+
+`PaginationTarget`은 쪽 번호, 한 쪽 이동(`'previous'`, `'next'`), 10쪽 이동(`'jumpPrevious'`, `'jumpNext'`)을 지원합니다.
+범위를 벗어나거나 현재 쪽과 같으면 `null`을 반환합니다.

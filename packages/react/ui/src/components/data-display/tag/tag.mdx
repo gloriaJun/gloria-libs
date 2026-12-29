@@ -1,0 +1,35 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as TagStories from "./tag.stories";
+
+<Meta of={TagStories} />
+
+# Tag
+
+표시용 `Tag`와 선택용 `TagToggle`을 분리한다. 두 컴포넌트는 같은 색상, 서체, 반경 토큰을 쓴다.
+
+<Canvas of={TagStories.Examples} />
+
+```tsx
+import { Tag, TagToggle } from "@glibs/react-ui/tag";
+
+<Tag>한식</Tag>;
+<Tag onRemove={removeTag} removeLabel="감자 태그 제거">감자</Tag>;
+<TagToggle selected={selected} onSelectedChange={setSelected}>채식</TagToggle>
+```
+
+## 조합형
+
+```tsx
+<Tag.Root>
+  <Tag.Label>감자</Tag.Label>
+  <Tag.Remove aria-label="감자 태그 제거" onClick={removeTag} />
+</Tag.Root>;
+
+<TagToggle.Root selected={selected} onSelectedChange={setSelected}>
+  <TagToggle.Label>채식</TagToggle.Label>
+</TagToggle.Root>
+```
+
+`onRemove`가 있으면 지우기 버튼을 표시한다. 여러 태그를 함께 보여줄 때는 태그 이름을 포함한 `removeLabel`을 지정한다. `TagToggle`은 Base UI Toggle을 사용하며 `onSelectedChange(selected, details)`를 전달한다. 내부에 링크나 버튼을 넣지 않는다.
+
+태그 분류, 카드 공간 측정, 넘치는 태그의 `+N` 표시는 앱이 처리한다.

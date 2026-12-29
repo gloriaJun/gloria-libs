@@ -1,0 +1,140 @@
+{
+  "name": "@glibs/styles",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gloriaJun/gloria-libs.git",
+    "directory": "packages/ui/styles"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "style": "./src/index.css",
+  "types": "./style.css.d.ts",
+  "exports": {
+    ".": {
+      "types": "./style.css.d.ts",
+      "default": "./src/index.css"
+    },
+    "./tokens.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/tokens.css"
+    },
+    "./color-scheme.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/color-scheme.css"
+    },
+    "./components/button.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/actions/button/button.css"
+    },
+    "./button.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/actions/button/button.css"
+    },
+    "./components/checkbox.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/checkbox/checkbox.css"
+    },
+    "./checkbox.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/checkbox/checkbox.css"
+    },
+    "./components/input.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/input/input.css"
+    },
+    "./input.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/input/input.css"
+    },
+    "./components/search-bar.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/search-bar/search-bar.css"
+    },
+    "./search-bar.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/search-bar/search-bar.css"
+    },
+    "./components/select.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/select/select.css"
+    },
+    "./select.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/select/select.css"
+    },
+    "./components/textarea.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/textarea/textarea.css"
+    },
+    "./textarea.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/textarea/textarea.css"
+    },
+    "./components/tag.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/data-display/tag/tag.css"
+    },
+    "./tag.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/data-display/tag/tag.css"
+    },
+    "./components/pagination.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/navigation/pagination/pagination.css"
+    },
+    "./pagination.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/navigation/pagination/pagination.css"
+    },
+    "./components/bottom-sheet.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/overlays/bottom-sheet/bottom-sheet.css"
+    },
+    "./bottom-sheet.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/overlays/bottom-sheet/bottom-sheet.css"
+    },
+    "./components/chatbot-popup.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/overlays/chatbot-popup/chatbot-popup.css"
+    },
+    "./chatbot-popup.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/overlays/chatbot-popup/chatbot-popup.css"
+    },
+    "./components/field.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/field/field.css"
+    },
+    "./field.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/forms/field/field.css"
+    },
+    "./components/toast.css": {
+      "types": "./style.css.d.ts",
+      "default": "./src/components/overlays/toast/toast.css"
+    }
+  },
+  "files": [
+    "src/**/*.css",
+    "!src/**/*.tailwind.css",
+    "style.css.d.ts"
+  ],
+  "scripts": {
+    "build": "node scripts/build-css.mjs --check",
+    "build:css": "node scripts/build-css.mjs",
+    "lint": "eslint scripts",
+    "test": "node --test scripts/styles.test.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

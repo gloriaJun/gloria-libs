@@ -1,0 +1,24 @@
+{
+  "name": "@glibs/ui-core",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./pagination": {
+      "types": "./dist/pagination/index.d.ts",
+      "default": "./dist/pagination/index.js"
+    }
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "type-check": "tsc --noEmit",
+    "build": "tsc --project tsconfig.build.json",
+    "test": "vitest run --config ../../../config/vitest.config.mts"
+  }
+}

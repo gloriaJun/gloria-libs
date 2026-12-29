@@ -1,0 +1,53 @@
+@import "../../actions/button/button.css";
+
+.ui-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-height: var(--ui-tag-min-height, var(--ui-h-sm));
+  padding: var(--ui-tag-pad-y, 4px) var(--ui-tag-pad-x, 10px);
+  border: var(--ui-stroke-w) solid var(--ui-tag-border, var(--ui-stroke));
+  border-radius: var(--ui-tag-radius, calc(var(--ui-h-sm) * var(--ui-radius-ratio)));
+  background: var(--ui-tag-bg, var(--ui-fill));
+  color: var(--ui-tag-color, var(--ui-text));
+  font-family: var(--ui-tag-font, var(--ui-font-ui));
+  font-size: var(--ui-tag-size, var(--ui-size-control));
+  line-height: var(--ui-tag-line-height, 1.4);
+  vertical-align: middle;
+}
+.ui-tag__label {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ui-tag .ui-tag__remove {
+  flex-shrink: 0;
+  width: var(--ui-tag-remove-size, 24px);
+  height: var(--ui-tag-remove-size, 24px);
+  margin-block: -2px;
+}
+.ui-tag--toggle {
+  cursor: pointer;
+}
+.ui-tag--toggle:hover:not(:disabled, [aria-pressed="true"]) {
+  background: var(--ui-tag-hover-bg, var(--ui-fill-hover));
+}
+.ui-tag--toggle[aria-pressed="true"] {
+  background: var(--ui-tag-selected-bg, var(--ui-accent));
+  border-color: var(--ui-tag-selected-border, var(--ui-accent));
+  color: var(--ui-tag-selected-color, var(--ui-accent-ink));
+}
+.ui-tag--toggle:focus-visible {
+  outline: var(--ui-focus-w) solid var(--ui-focus-color);
+  outline-offset: var(--ui-focus-offset);
+}
+.ui-tag--toggle:disabled {
+  background: var(--ui-disabled-bg);
+  border-color: var(--ui-stroke);
+  color: var(--ui-disabled-ink);
+  cursor: not-allowed;
+}
