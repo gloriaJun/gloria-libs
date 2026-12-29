@@ -45,7 +45,7 @@ export default defineMain({
       order: [
         'Foundations',
         ['Overview', 'Colors', '*'],
-        'Theming',
+        'Theme',
         ['Overview', '*'],
         'UI Core',
         'React UI',

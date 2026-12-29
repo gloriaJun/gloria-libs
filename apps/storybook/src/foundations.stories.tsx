@@ -2,12 +2,48 @@ import type { Meta, StoryObj } from '@storybook/react';
 import type { CSSProperties } from 'react';
 import colors from 'tailwindcss/colors';
 import { Button } from '@glibs/react-ui';
+import { colorRoles } from './color-roles';
 import '@glibs/styles/tokens.css';
 import './foundations.css';
 
 const meta = { title: 'Foundations' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const Colors: Story = {
+  render: () => (
+    <section className="foundations">
+      <h2>역할별 색상</h2>
+      <p>툴바에서 테마와 색상 모드를 바꾸면 배경색과 글자색이 함께 바뀝니다.</p>
+      <div className="foundations__roles">
+        {colorRoles.map((role) => (
+          <div key={role}>
+            <h3>{role}</h3>
+            {['', '-hover', '-active', '-soft'].map((suffix) => {
+              const token = '--gl-' + role + suffix;
+              const ink =
+                '--gl-' +
+                role +
+                (suffix === '-soft' ? '-soft' : '') +
+                '-foreground';
+              return (
+                <div
+                  key={token}
+                  style={{
+                    background: 'var(' + token + ')',
+                    color: 'var(' + ink + ')',
+                  }}
+                >
+                  <code>{token}</code>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </section>
+  ),
+};
 
 const colorFamilies = Object.entries(colors)
   .filter(([, shades]) => typeof shades === 'object')
@@ -268,41 +304,6 @@ export const ZIndex: Story = {
           <span>Toast</span>
           <code>--ui-z-toast</code>
         </div>
-      </div>
-    </section>
-  ),
-};
-
-export const Colors: Story = {
-  render: () => (
-    <section className="foundations">
-      <h2>역할별 색상</h2>
-      <p>툴바에서 테마와 색상 모드를 바꾸면 배경색과 글자색이 함께 바뀝니다.</p>
-      <div className="foundations__roles">
-        {['accent', 'default', 'success', 'warning', 'danger'].map((role) => (
-          <div key={role}>
-            <h3>{role}</h3>
-            {['', '-hover', '-active', '-soft'].map((suffix) => {
-              const token = '--gl-' + role + suffix;
-              const ink =
-                '--gl-' +
-                role +
-                (suffix === '-soft' ? '-soft' : '') +
-                '-foreground';
-              return (
-                <div
-                  key={token}
-                  style={{
-                    background: 'var(' + token + ')',
-                    color: 'var(' + ink + ')',
-                  }}
-                >
-                  <code>{token}</code>
-                </div>
-              );
-            })}
-          </div>
-        ))}
       </div>
     </section>
   ),

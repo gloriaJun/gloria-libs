@@ -1,8 +1,22 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { ThemePalette } from './theme-palette';
 
-<Meta title="Theming/Overview" />
+<Meta title="Theme/Overview" />
 
-# Theming
+# Theme
+
+기본 테마는 Lavender다. Pink를 선택하면 강조색과 중립색이 바뀌고 성공, 주의, 위험 색상은 그대로 유지된다.
+각 칸의 **Aa**는 해당 배경에 쓰는 글자색을 보여준다. 아래 HEX 값은 배경색이다.
+
+## Lavender (Default)
+
+<ThemePalette theme="lavender" />
+
+## Pink
+
+<ThemePalette theme="pink" />
+
+## 테마 적용 방법
 
 `data-theme`은 색상 팔레트를, `data-color-scheme`은 밝기를 정한다. 앱 전체에는 `html`, 화면 일부에는 해당 영역의 상위 요소에 속성을 지정한다. 아래 예제에서는 앱이 OS 설정을 따르고 미리보기 영역만 Pink 다크 모드를 사용한다.
 

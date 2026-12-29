@@ -34,8 +34,7 @@ const preview: Preview = {
   initialGlobals: { uiTheme: 'lavender', colorScheme: 'system' },
   decorators: [
     (Story, { title, globals }) => {
-      if (!/^(Foundations|Theming|React UI)(\/|$)/.test(title))
-        return <Story />;
+      if (!/^(Foundations|Theme|React UI)(\/|$)/.test(title)) return <Story />;
       return (
         <ThemeProvider
           theme={globals.uiTheme}
