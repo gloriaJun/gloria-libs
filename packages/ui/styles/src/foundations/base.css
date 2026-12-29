@@ -1,0 +1,35 @@
+:where(:root) {
+  --ui-color-neutral-0: #ffffff;
+  --ui-color-neutral-25: #fafafb;
+  --ui-color-neutral-50: #f2f3f6;
+  --ui-color-neutral-100: #edeef2;
+  --ui-color-neutral-150: #e5e7ed;
+  --ui-color-neutral-200: #d5d8df;
+  --ui-color-neutral-300: #b3b8c3;
+  --ui-color-neutral-400: #a4a8b2;
+  --ui-color-neutral-600: #70747e;
+  --ui-color-neutral-650: #686c76;
+  --ui-color-neutral-900: #23252b;
+  --ui-color-plum-25: #fdfbfc;
+  --ui-color-plum-700: #6d3f5b;
+  --ui-color-plum-800: #59324a;
+  --ui-color-warm-25: #faf9f6;
+  --ui-color-violet-50: #f4efff;
+  --ui-color-violet-300: #c9b3ff;
+  --ui-color-violet-700: #5233a1;
+  --ui-color-violet-900: #201b39;
+  --ui-color-violet-950: #191824;
+  --ui-color-red-700: #a6322b;
+  --ui-color-green-700: #2f6d57;
+
+  --ui-font-stack-sans: "Instrument Sans", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --ui-font-stack-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  --ui-border-width-1: 1px;
+  --ui-border-width-2: 2px;
+  --ui-border-width-4: 4px;
+
+  --ui-z-dropdown: 10;
+  --ui-z-modal: 1000;
+  --ui-z-toast: 1010;
+}

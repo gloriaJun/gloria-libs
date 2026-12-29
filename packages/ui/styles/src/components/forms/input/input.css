@@ -1,0 +1,38 @@
+/*
+ * Input 고유 규칙. 껍데기는 field.css가 갖는다.
+ */
+@import "../field/field.css";
+
+.ui-input__line {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-gap);
+  width: 100%;
+  min-width: 0;
+  min-height: 20px;
+}
+.ui-input__line .ui-field__control {
+  flex: 1 1 auto;
+  width: 0;
+}
+
+.ui-field__clear {
+  all: unset;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 999px;
+  color: var(--ui-text-dim);
+  cursor: pointer;
+}
+.ui-field__clear:hover {
+  background: var(--ui-fill);
+  color: var(--ui-text);
+}
+/* `all: unset`이 브라우저 기본 포커스 링까지 지운다. 탭으로 닿는 버튼이라 다시 준다. */
+.ui-field__clear:focus-visible {
+  outline: var(--ui-focus-w) solid var(--ui-focus-color);
+  outline-offset: 1px;
+}

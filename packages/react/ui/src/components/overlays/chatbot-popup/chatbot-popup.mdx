@@ -1,0 +1,45 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ChatbotPopupStories from "./chatbot-popup.stories";
+
+<Meta of={ChatbotPopupStories} />
+
+# ChatbotPopup
+
+채팅 메시지와 입력 폼을 담는 대화창이다. `presentation`은 호출자가 `floating` 또는 `sheet`로 선택한다.
+
+<Canvas of={ChatbotPopupStories.Floating} />
+
+## 기본형
+
+```tsx
+import { ChatbotPopup } from "@glibs/react-ui/chatbot-popup";
+
+<ChatbotPopup
+  presentation="floating"
+  open={open}
+  onOpenChange={setOpen}
+  title="도움말"
+  composer={form}
+>
+  {messages}
+</ChatbotPopup>;
+```
+
+## 조합형
+
+```tsx
+<ChatbotPopup.Root open={open} onOpenChange={setOpen} presentation="floating">
+  <ChatbotPopup.Header>
+    <ChatbotPopup.Title>도움말</ChatbotPopup.Title>
+    <ChatbotPopup.Close aria-label="닫기" />
+  </ChatbotPopup.Header>
+  <ChatbotPopup.Body>{messages}</ChatbotPopup.Body>
+  <ChatbotPopup.Footer>{form}</ChatbotPopup.Footer>
+</ChatbotPopup.Root>
+```
+
+`composer`는 고정 footer에 그대로 렌더된다. 전송·초기화 정책은 호출자가 구현한다.
+기본 avatar는 44px 원형이며, `icon`으로 내부 도형을 바꿀 수 있다. `sheet`는 modal이고
+`floating`은 배경을 편집할 수 있는 nonmodal dialog다.
+
+<Controls />

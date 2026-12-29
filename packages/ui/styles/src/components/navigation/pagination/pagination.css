@@ -1,0 +1,170 @@
+@import "../../actions/button/button.css";
+
+.ui-pagination {
+  --ui-h-sm: var(--ui-pagination-control-size, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-gap);
+  min-width: 0;
+  font-family: var(--ui-pagination-font, var(--ui-font-ui));
+  color: var(--ui-text);
+}
+.ui-pagination[data-variant="auto"][data-compact-at] {
+  container-type: inline-size;
+}
+.ui-button.ui-pagination__step {
+  --ui-disabled-bg: transparent;
+  width: var(--ui-h-sm);
+  flex-shrink: 0;
+  padding-inline: 0;
+}
+.ui-pagination
+  .ui-button:is(.ui-pagination__step, .ui-pagination__item:not([aria-current="page"])):hover:not(
+    :disabled
+  ) {
+  background: transparent;
+  color: var(--ui-text);
+}
+.ui-pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-pagination__pages > li {
+  display: grid;
+  place-items: center;
+  width: var(--ui-h-sm);
+}
+.ui-pagination__pages .ui-button {
+  font-family: var(--ui-pagination-font, var(--ui-font-ui));
+}
+.ui-pagination__item {
+  --ui-solid-bg: var(--ui-pagination-current-bg, var(--ui-accent));
+  --ui-solid-bg-hover: var(--ui-pagination-current-bg, var(--ui-accent));
+  --ui-solid-ink: var(--ui-pagination-current-color, var(--ui-accent-ink));
+  font-weight: 400;
+}
+.ui-pagination__item:where([aria-current="page"]) {
+  font-weight: var(--ui-pagination-current-weight, 700);
+}
+.ui-pagination__gap {
+  color: var(--ui-text-dim);
+}
+.ui-pagination__compact {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+.ui-pagination[data-variant="select"] .ui-pagination__compact {
+  display: inline-flex;
+}
+.ui-pagination__compact select {
+  min-height: var(--ui-h-sm);
+  padding-inline: 8px;
+  border: var(--ui-stroke-w) solid var(--ui-stroke);
+  border-radius: calc(var(--ui-h-sm) * var(--ui-radius-ratio));
+  background: var(--ui-control-bg);
+  color: var(--ui-text);
+  font: inherit;
+}
+.ui-pagination__compact select:focus-visible {
+  outline: var(--ui-focus-w) solid var(--ui-focus-color);
+  outline-offset: var(--ui-focus-offset);
+}
+.ui-pagination__compact--row {
+  position: relative;
+  min-width: 44px;
+}
+.ui-pagination__editor-label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 2px;
+  color: var(--ui-text-dim);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+.ui-pagination__editor-label input {
+  box-sizing: border-box;
+  flex: none;
+  width: 44px;
+  min-height: var(--ui-h-sm);
+  padding: 0 2px;
+  border: 0;
+  border-bottom: var(--ui-stroke-w) solid var(--ui-stroke-strong);
+  outline: none;
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.ui-pagination__editor-label span {
+  flex: none;
+  white-space: nowrap;
+}
+.ui-pagination__editor-label input[aria-invalid="true"] {
+  border-color: var(--ui-danger);
+}
+.ui-pagination__editor-error {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 4px);
+  left: 50%;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--ui-control-bg);
+  color: var(--ui-danger);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .ui-pagination__editor-label input:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
+}
+
+@media (width < 640px) {
+  .ui-pagination[data-variant="auto"]:not([data-compact-at]) {
+    --ui-h-sm: max(44px, var(--ui-pagination-control-size, 32px));
+  }
+  .ui-pagination[data-variant="auto"][data-jump-controls]:not([data-compact-at]) {
+    gap: 2px;
+  }
+  .ui-pagination[data-variant="auto"]:not([data-compact-at]) .ui-pagination__pages {
+    display: none;
+  }
+  .ui-pagination[data-variant="auto"]:not([data-compact-at]) .ui-pagination__compact--row {
+    display: inline-flex;
+  }
+}
+
+@container (max-width: 360px) {
+  .ui-pagination[data-variant="auto"][data-compact-at="360px"] .ui-pagination__pages {
+    display: none;
+  }
+  .ui-pagination[data-variant="auto"][data-compact-at="360px"] .ui-pagination__compact {
+    display: inline-flex;
+  }
+}
+
+@container (max-width: 640px) {
+  .ui-pagination[data-variant="auto"][data-compact-at="640px"] .ui-pagination__pages {
+    display: none;
+  }
+  .ui-pagination[data-variant="auto"][data-compact-at="640px"] .ui-pagination__compact {
+    display: inline-flex;
+  }
+}

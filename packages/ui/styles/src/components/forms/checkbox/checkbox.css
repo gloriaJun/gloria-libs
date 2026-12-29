@@ -1,0 +1,99 @@
+@import "../../../tokens.css";
+
+/*
+ * Checkbox. 상자 반경도 같은 비율 토큰을 쓰므로 각진 테마에서는 자동으로 정사각이 된다.
+ * 체크 표시는 패키지가 아이콘 라이브러리를 import하지 않기 위해 CSS로 그린다.
+ * `indicator` prop을 주면 그 노드가 대신 들어간다.
+ */
+.ui-checkbox {
+  --ui-h: 18px;
+  --ui-radius: calc(var(--ui-h) * var(--ui-radius-ratio));
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-gap);
+  font-family: var(--ui-font-ui);
+  font-size: var(--ui-size-control);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+.ui-checkbox[data-size="lg"] {
+  --ui-h: 22px;
+}
+
+.ui-checkbox__box {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--ui-h);
+  height: var(--ui-h);
+  border: max(var(--ui-stroke-w), 1px) solid var(--ui-stroke-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-control-bg);
+  color: var(--ui-accent-ink);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+.ui-checkbox:hover .ui-checkbox__box {
+  border-color: var(--ui-accent);
+}
+
+.ui-checkbox__indicator {
+  display: grid;
+  place-items: center;
+}
+
+/* CSS로 그린 체크. 두 변만 남긴 사각형을 기울인다 - 이미지 에셋도 아이콘 의존도 없다. */
+.ui-checkbox__mark {
+  width: 0.34em;
+  height: 0.62em;
+  border: 0 solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg) translate(-4%, -12%);
+  opacity: 0;
+  font-size: var(--ui-h);
+}
+.ui-checkbox__box[data-checked],
+.ui-checkbox__box[data-indeterminate] {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+.ui-checkbox__box[data-checked] .ui-checkbox__mark,
+.ui-checkbox__box[data-indeterminate] .ui-checkbox__mark {
+  opacity: 1;
+}
+
+/* 부분 선택은 체크 대신 가로 막대다. */
+.ui-checkbox__box[data-indeterminate] .ui-checkbox__mark {
+  width: 0.5em;
+  height: 0;
+  border-width: 0 0 2px 0;
+  transform: none;
+}
+
+.ui-checkbox__box:focus-visible {
+  outline: var(--ui-focus-w) solid var(--ui-focus-color);
+  outline-offset: var(--ui-focus-offset);
+}
+
+.ui-checkbox[data-disabled="true"] {
+  color: var(--ui-disabled-ink);
+  cursor: not-allowed;
+}
+.ui-checkbox__box[data-disabled],
+.ui-checkbox[data-disabled="true"] .ui-checkbox__box {
+  background: var(--ui-disabled-bg);
+  border-color: var(--ui-stroke);
+  color: var(--ui-disabled-ink);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-checkbox__box {
+    transition: none;
+  }
+}

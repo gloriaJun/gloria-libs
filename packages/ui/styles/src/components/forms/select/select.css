@@ -1,0 +1,49 @@
+/*
+ * Select 고유 규칙. 껍데기는 field.css가 갖는다.
+ */
+@import "../field/field.css";
+
+/*
+ * `all: unset`이 네이티브 화살표까지 지우는 브라우저가 있어 상태가 갈린다. appearance를
+ * 명시적으로 끄고 화살표는 컴포넌트가 그린 도형 하나로 통일한다.
+ */
+.ui-field__control.ui-select__control {
+  appearance: none;
+  cursor: pointer;
+  /* 화살표 자리를 비워 둔다. 긴 옵션 이름이 화살표 밑으로 들어가지 않는다. */
+  padding-inline-end: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 옵션 목록은 OS가 그린다. 배경만 맞춰 두지 않으면 다크 모드에서 흰 글자에 흰 배경이 된다. */
+.ui-select__control option {
+  background: var(--ui-control-bg);
+  color: var(--ui-text);
+}
+.ui-select__value {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.ui-select__value > .ui-select__control {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  padding-inline-end: 18px;
+}
+.ui-select__chevron {
+  grid-area: 1 / 1;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ui-text-dim);
+  flex: none;
+  /* 화살표를 눌러도 select가 열려야 한다. */
+  pointer-events: none;
+}
+.ui-field[data-state="disabled"] .ui-select__control {
+  cursor: not-allowed;
+}
+.ui-field[data-state="disabled"] .ui-select__chevron {
+  color: var(--ui-disabled-ink);
+}

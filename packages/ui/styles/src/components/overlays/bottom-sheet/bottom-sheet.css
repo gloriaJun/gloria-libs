@@ -1,0 +1,30 @@
+@import "../dialog-surface/dialog-surface.css";
+
+.ui-dialog-surface--sheet {
+  position: fixed;
+  inset: auto 0 var(--drawer-keyboard-inset, 0px);
+  width: 100%;
+  max-width: none;
+  height: min(
+    75dvh,
+    calc(100dvh - var(--drawer-keyboard-inset, 0px) - var(--ui-safe-area-top, 0px))
+  );
+  max-height: min(
+    75dvh,
+    calc(100dvh - var(--drawer-keyboard-inset, 0px) - var(--ui-safe-area-top, 0px))
+  );
+  margin: 0;
+  border-radius: 16px 16px 0 0;
+  pointer-events: auto;
+  transform: translateY(var(--drawer-swipe-movement-y, 0px));
+  transition: transform 240ms ease;
+}
+
+.ui-dialog-surface--sheet[data-starting-style],
+.ui-dialog-surface--sheet[data-ending-style] {
+  transform: translateY(100%);
+}
+
+.ui-dialog-surface--sheet[data-swiping] {
+  transition-duration: 0ms;
+}

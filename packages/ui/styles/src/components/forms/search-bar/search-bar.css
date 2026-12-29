@@ -1,0 +1,13 @@
+@import "../input/input.css";
+@import "../../actions/button/button.css";
+
+.ui-search-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ui-gap);
+  min-width: 0;
+}
+.ui-search-bar input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}

@@ -1,0 +1,42 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as TextareaStories from "./textarea.stories";
+
+<Meta of={TextareaStories} />
+
+# Textarea
+
+Input과 같은 외형을 쓰는 여러 줄 입력 컴포넌트다.
+
+<Canvas of={TextareaStories.Playground} />
+
+## 기본형
+
+```jsx
+import { Textarea } from "@glibs/react-ui/textarea";
+
+<Textarea label="조리 방법" rows={6} />;
+```
+
+## 조합형
+
+```tsx
+<Textarea.Root>
+  <Textarea.Control>
+    <Textarea.Stack>
+      <Textarea.Label>메모</Textarea.Label>
+      <Textarea.Field rows={3} />
+    </Textarea.Stack>
+  </Textarea.Control>
+  <Textarea.Description>선택 사항입니다.</Textarea.Description>
+</Textarea.Root>
+```
+
+## 사용 지침
+
+- 자동 높이 조절은 넣지 않았다. 스크롤 위치가 튀고 긴 글에서는 화면이 통째로 밀린다.
+  높이는 `rows`가 정하고, 늘리는 것은 사용자가 모서리를 끌어 한다.
+- `outlined`의 rail은 상자 높이 전체로 늘어난다. 세로 틱이면 긴 글에서 가운데 한 조각만
+  칠해져 상태가 읽히지 않는다.
+- `showCount`는 길이를 `value`에서 읽는다. `maxLength`와 함께 제어 컴포넌트로 쓴다.
+
+<Controls />

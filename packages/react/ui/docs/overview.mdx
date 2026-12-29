@@ -4,13 +4,38 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # React UI
 
-`@glibs/react-ui` contains components for browser interfaces.
+앱은 데이터를 불러오고 화면을 구성한다. 공용 컴포넌트는 입력, 포커스, 키보드 조작과 시각적 상태를 처리한다.
 
-- Open **Portal** to see content rendered in a separate container under the document body.
-- Open **Toast** to trigger a short-lived message.
+## 설치
 
-## Use in a workspace package
+React와 React DOM의 peer 범위는 `^19.2.4`다. npm에 게시된 뒤에는 아래 명령으로 설치한다. 앱에서 공통 토큰을 직접 사용한다면 스타일 패키지도 같은 버전으로 설치한다.
 
 ```sh
-pnpm add '@glibs/react-ui@workspace:*'
+pnpm add @glibs/react-ui@0.2.0 @glibs/styles@0.2.0
 ```
+
+## 기본형과 조합형
+
+각 컴포넌트는 필요한 CSS를 함께 불러온다. 앱에서 별도로 Tailwind를 빌드할 필요가 없다.
+`@glibs/react-ui` 또는 개별 진입점에서 가져올 수 있다.
+
+```tsx
+import { Button } from '@glibs/react-ui/button';
+
+<Button>저장</Button>;
+
+<Button.Root color="accent">
+  <Button.Icon>＋</Button.Icon>
+  <Button.Label>새 컬렉션</Button.Label>
+</Button.Root>;
+```
+
+간단한 동작은 기본형으로 시작한다. 아이콘 위치나 입력란 안의 배치를 바꾸려면 같은 컴포넌트의 `Root`와 하위 요소를 조합한다.
+Next.js App Router에서 상태나 이벤트 핸들러를 사용하는 예제는 Client Component 안에 둔다.
+
+## 가이드 찾기
+
+- **Foundations**에서 색상, 서체, 간격, 반경, 그림자와 레이어를 확인한다.
+- **Theme**에서 CSS 변수로 앱 테마를 정의한다. **React UI / ThemeProvider**에서 React로 테마를 전환한다.
+- **Navigation / Pagination**에서 페이지 번호와 이동 버튼을 조합한다. 페이지 목록과 이동 대상만 계산하려면 **UI Core**를 참고한다.
+- **Utilities / Portal**은 렌더링 위치를 지정하고 **Overlays / Toast**는 현재 포커스를 유지하면서 메시지를 보여 준다.

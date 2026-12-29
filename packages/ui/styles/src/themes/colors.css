@@ -1,0 +1,59 @@
+:where(:root, [data-theme="lavender"]) {
+  --gl-background: light-dark(#faf9ff, #1c192c);
+  --gl-border: light-dark(#d1cbe3, #60577d);
+  --gl-default: light-dark(#ebe9f6, #38344d);
+  --gl-accent: light-dark(#c7b5ff, #b9a2ff);
+  --gl-accent-foreground: #2b145b;
+  --gl-accent-hover: light-dark(#b39bff, #d4c5ff);
+  --gl-accent-soft: light-dark(#eee9ff, #322950);
+  --gl-accent-soft-foreground: light-dark(#5734a5, #c9b8ff);
+}
+
+:where([data-theme="pink"]) {
+  --gl-background: light-dark(#fff9fc, #241820);
+  --gl-border: light-dark(#dbc6d2, #6e5063);
+  --gl-default: light-dark(#f3e7ef, #473442);
+  --gl-accent: light-dark(#ffabd1, #ff99c8);
+  --gl-accent-foreground: #49132e;
+  --gl-accent-hover: light-dark(#ff92c1, #ffbadd);
+  --gl-accent-soft: light-dark(#ffe9f3, #402433);
+  --gl-accent-soft-foreground: light-dark(#902054, #ffb1d4);
+}
+
+:where(:root, [data-theme="lavender"], [data-theme="pink"]) {
+  --gl-foreground: light-dark(#25222d, #faf7ff);
+  --gl-surface: light-dark(#ffffff, #26242b);
+  --gl-muted: light-dark(#635f70, #c2bbcc);
+  --gl-success: light-dark(#a7edd2, #80d6b6);
+  --gl-warning: light-dark(#ffda9c, #fac782);
+  --gl-danger: light-dark(#ff9c9f, #ff888e);
+  --gl-success-foreground: #281927;
+  --gl-warning-foreground: #281927;
+  --gl-danger-foreground: #281927;
+  --gl-success-soft-foreground: light-dark(#195939, #a7edd2);
+  --gl-warning-soft-foreground: light-dark(#814600, #ffda9c);
+  --gl-danger-soft-foreground: light-dark(#982034, #ffacb0);
+}
+
+:where(:root, [data-theme]) {
+  --gl-focus: var(--gl-accent-soft-foreground);
+  --gl-accent-active: color-mix(in srgb, var(--gl-accent-hover) 92%, var(--gl-accent-foreground));
+
+  --gl-default-foreground: var(--gl-foreground);
+  --gl-default-hover: color-mix(in srgb, var(--gl-default) 94%, var(--gl-foreground));
+  --gl-default-active: color-mix(in srgb, var(--gl-default) 88%, var(--gl-foreground));
+  --gl-default-soft: color-mix(in srgb, var(--gl-default) 55%, var(--gl-surface));
+  --gl-default-soft-foreground: var(--gl-foreground);
+
+  --gl-success-hover: color-mix(in srgb, var(--gl-success) 94%, var(--gl-success-foreground));
+  --gl-success-active: color-mix(in srgb, var(--gl-success) 88%, var(--gl-success-foreground));
+  --gl-success-soft: color-mix(in srgb, var(--gl-success) 15%, var(--gl-surface));
+
+  --gl-warning-hover: color-mix(in srgb, var(--gl-warning) 94%, var(--gl-warning-foreground));
+  --gl-warning-active: color-mix(in srgb, var(--gl-warning) 88%, var(--gl-warning-foreground));
+  --gl-warning-soft: color-mix(in srgb, var(--gl-warning) 15%, var(--gl-surface));
+
+  --gl-danger-hover: color-mix(in srgb, var(--gl-danger) 94%, var(--gl-danger-foreground));
+  --gl-danger-active: color-mix(in srgb, var(--gl-danger) 88%, var(--gl-danger-foreground));
+  --gl-danger-soft: color-mix(in srgb, var(--gl-danger) 15%, var(--gl-surface));
+}

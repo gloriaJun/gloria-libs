@@ -1,0 +1,57 @@
+@import "./foundations/tailwind.generated.css";
+@import "./foundations/base.css";
+@import "./color-scheme.css";
+@import "./themes/colors.css";
+
+/* Resolve aliases at the theme boundary so nested themes can override semantic colors.
+   Keep specificity at zero for service tokens loaded before the package. */
+:where(:root, [data-theme], [data-ui-theme]) {
+  --ui-bg: var(--gl-background);
+  --ui-text: var(--gl-foreground);
+  --ui-text-dim: var(--gl-muted);
+  --ui-control-bg: var(--gl-surface);
+  --ui-fill: var(--gl-default);
+  --ui-fill-hover: var(--gl-default-hover);
+  --ui-stroke: var(--gl-border);
+  --ui-stroke-strong: var(--gl-muted);
+  --ui-accent: var(--gl-accent);
+  --ui-accent-hover: var(--gl-accent-hover);
+  --ui-accent-ink: var(--gl-accent-foreground);
+  --ui-solid-bg: var(--ui-accent);
+  --ui-solid-bg-hover: var(--ui-accent-hover);
+  --ui-solid-ink: var(--ui-accent-ink);
+  --ui-danger: var(--gl-danger-soft-foreground);
+  --ui-positive: var(--gl-success-soft-foreground);
+  --ui-disabled-bg: var(--gl-default);
+  --ui-disabled-ink: var(--gl-muted);
+  --ui-placeholder: var(--gl-muted);
+
+  /* ── 서체 ────────────────────────────────────────────────── */
+  --ui-font-ui: var(--ui-font-stack-sans);
+  --ui-font-data: var(--ui-font-stack-mono);
+  --ui-size-control: 14px;
+
+  /* 캡션은 테마마다 성격이 가장 크게 갈리는 자리라 4개를 전부 연다. */
+  --ui-caption-font: var(--ui-font-data);
+  --ui-caption-size: 12px;
+  --ui-caption-weight: 500;
+  --ui-caption-tracking: 0.01em;
+  --ui-caption-transform: none;
+
+  /* ── 형태 ────────────────────────────────────────────────── */
+  /* 반경은 px가 아니라 높이 비율이다. 크기가 바뀌어도 곡률 인상이 유지되고,
+     각진 테마는 이 값 하나를 0으로 두면 다른 규칙을 건드릴 필요가 없다. */
+  --ui-radius-ratio: 0.34;
+  --ui-h-sm: 32px;
+  --ui-h-md: 40px;
+  --ui-h-lg: 48px;
+  --ui-stroke-w: 1px;
+  --ui-rail-w: 3px;
+  --ui-pad-x: 14px;
+  --ui-gap: var(--ui-space-2);
+
+  /* ── 포커스 ──────────────────────────────────────────────── */
+  --ui-focus-w: 2px;
+  --ui-focus-offset: 2px;
+  --ui-focus-color: var(--gl-focus);
+}

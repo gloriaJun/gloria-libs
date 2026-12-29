@@ -1,0 +1,43 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as SelectStories from "./select.stories";
+
+<Meta of={SelectStories} />
+
+# Select
+
+Input과 같은 외형을 쓰는 네이티브 `<select>` 컴포넌트다.
+
+<Canvas of={SelectStories.Playground} />
+
+## 기본형
+
+```jsx
+import { Select } from "@glibs/react-ui/select";
+
+<Select label="카테고리">
+  <option value="korean">한식</option>
+</Select>;
+```
+
+## 조합형
+
+```tsx
+<Select.Root>
+  <Select.Control>
+    <Select.Stack>
+      <Select.Label>분류</Select.Label>
+      <Select.Field><option value="dessert">디저트</option></Select.Field>
+    </Select.Stack>
+  </Select.Control>
+  <Select.Description>선택 사항입니다.</Select.Description>
+</Select.Root>
+```
+
+## 사용 지침
+
+- 모바일에서는 기기 기본 피커가 열린다.
+- 팝업이 필요한 다중 선택이나 검색은 별도로 구현한다.
+- `variant`·`size`·`status`·`helperText`는 Input과 같은 축이다. 한 줄에 놓으면 높이가 맞는다.
+- 화살표는 컴포넌트가 그린다. `trailing`은 화살표 뒤에 배치된다(LTR 기준 오른쪽).
+
+<Controls />

@@ -1,0 +1,48 @@
+/*
+ * Textarea 고유 규칙. 껍데기는 field.css가 갖는다.
+ */
+@import "../field/field.css";
+
+/*
+ * 한 줄 컨트롤 전제로 잡힌 껍데기 두 가지를 푼다. 세로 가운데 정렬은 캡션과 첫 줄을
+ * 어긋나게 하고, 한 줄 높이 계산은 rows를 무시한다.
+ */
+.ui-field[data-control="textarea"] .ui-field__box {
+  align-items: stretch;
+  min-height: 0;
+}
+.ui-field[data-control="textarea"] .ui-field__stack {
+  justify-content: flex-start;
+}
+/* 숨김 라벨과 한 줄 입력은 다른 Field와 같은 높이·가운데 정렬을 쓴다.
+   여러 줄 입력은 내용 높이에 따라 상자가 계속 늘어날 수 있다. */
+.ui-field[data-control="textarea"][data-label="hidden"] .ui-field__box {
+  min-height: var(--ui-h);
+}
+.ui-field[data-control="textarea"][data-label="hidden"] .ui-field__stack {
+  justify-content: center;
+}
+.ui-field[data-control="textarea"] .ui-field__lead,
+.ui-field[data-control="textarea"] .ui-field__trail {
+  align-items: flex-start;
+  padding-block-start: 2px;
+}
+/* outlined·filled는 캡션이 상자 안에 있으므로 캡션과 글 사이를 벌린다. */
+.ui-field[data-control="textarea"] .ui-field__stack > .ui-field__caption {
+  margin-bottom: 4px;
+}
+
+.ui-field__control.ui-textarea__control {
+  /* `all: unset`이 지운 것 중 여러 줄 입력에 필요한 것만 되돌린다. */
+  display: block;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+/* rail이 세로 틱이면 긴 글에서 가운데 한 조각만 칠해져 상태가 안 읽힌다. 전체 높이로 늘린다. */
+.ui-field[data-control="textarea"][data-variant="outlined"] .ui-field__rail {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  transform: none;
+}

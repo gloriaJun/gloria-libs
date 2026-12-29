@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import * as Foundations from "./foundations.stories";
+
+<Meta of={Foundations} name="Overview" />
+
+# Foundations
+
+`@glibs/styles`는 React 없이 사용할 수 있는 CSS 패키지다. 토큰과 테마만 필요하면 아래 파일을 가져온다.
+
+```css
+@import '@glibs/styles/tokens.css';
+```
+
+**Colors**에서는 주요 액션과 상태에 쓰는 색상을 비교한다. 배경과 글자에 같은 역할의 변수를 짝지어 쓴다.
+**Color Palette**는 새 테마를 만들 때 참고하는 색상표다.
+
+| 역할 | 배경 | 글자 | 예 |
+| --- | --- | --- | --- |
+| 강조 | `--gl-accent` | `--gl-accent-foreground` | 저장 |
+| 일반 | `--gl-default` | `--gl-default-foreground` | 취소 |
+| 성공 | `--gl-success` | `--gl-success-foreground` | 저장 완료 |
+| 주의 | `--gl-warning` | `--gl-warning-foreground` | 만료 예정 |
+| 위험 | `--gl-danger` | `--gl-danger-foreground` | 삭제 |
+
+약한 배경에는 `--gl-accent-soft`와 `--gl-accent-soft-foreground`처럼 두 변수에 모두 `soft`를 붙인다.
+색상을 바꿀 때는 light와 dark에서 일반 텍스트가 배경과 4.5:1 이상 대비되는지 확인한다. 상태는 글자나 아이콘으로도 표시한다.
+
+## 간격과 서체
+
+```css
+.summary {
+  display: grid;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-4);
+  border-radius: var(--ui-radius-lg);
+  background: var(--gl-surface);
+  color: var(--gl-foreground);
+  font-family: var(--ui-font-ui);
+}
+```
+
+앱에서 사용할 웹 폰트는 앱에서 불러온다. **Typography**, **Gap**, **Margin**, **Padding**에서 단계별 크기를 확인할 수 있다.

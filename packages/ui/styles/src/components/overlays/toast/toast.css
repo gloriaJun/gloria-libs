@@ -1,0 +1,24 @@
+@import "../../../tokens.css";
+
+.gl-toast-region {
+  position: fixed;
+  inset-inline: var(--ui-space-4);
+  bottom: calc(var(--ui-space-6) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--ui-z-toast);
+  display: grid;
+  justify-items: center;
+  gap: var(--ui-gap);
+  pointer-events: none;
+}
+
+.gl-toast {
+  box-sizing: border-box;
+  max-width: min(100%, 32rem);
+  overflow-wrap: anywhere;
+  font: 500 var(--ui-size-control) / 1.5 var(--ui-font-ui);
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-md);
+  background: var(--gl-success-soft);
+  color: var(--gl-success-soft-foreground);
+}

@@ -1,0 +1,11 @@
+:where(:root, [data-color-scheme="system"]) {
+  color-scheme: light dark;
+}
+
+:where([data-color-scheme="light"]) {
+  color-scheme: light;
+}
+
+:where([data-color-scheme="dark"]) {
+  color-scheme: dark;
+}
