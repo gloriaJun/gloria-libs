@@ -11,7 +11,7 @@
   border: var(--ui-stroke-w) solid var(--ui-tag-border, var(--ui-stroke));
   border-radius: var(--ui-tag-radius, calc(var(--ui-h-sm) * var(--ui-radius-ratio)));
   background: var(--ui-tag-bg, var(--ui-fill));
-  color: var(--ui-tag-color, var(--ui-text));
+  color: var(--ui-tag-color, var(--gl-default-foreground));
   font-family: var(--ui-tag-font, var(--ui-font-ui));
   font-size: var(--ui-tag-size, var(--ui-size-control));
   line-height: var(--ui-tag-line-height, 1.4);

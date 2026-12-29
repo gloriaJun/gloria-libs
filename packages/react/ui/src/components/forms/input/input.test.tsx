@@ -255,7 +255,7 @@ describe('Input - 입력 지우기', () => {
     ).toBeInTheDocument();
   });
 
-  it('마우스로 지우기를 눌러도 onFocus/onBlur와 onClear가 전달되고 입력 focus가 복귀한다', async () => {
+  it('마우스로 지우기를 누르면 입력 focus를 유지하며 onClear를 호출한다', async () => {
     const user = userEvent.setup();
     const onFocus = vi.fn();
     const onBlur = vi.fn();
@@ -265,8 +265,8 @@ describe('Input - 입력 지우기', () => {
     act(() => input.focus());
     await user.click(screen.getByRole('button', { name: '입력 지우기' }));
     expect(onClear).toHaveBeenCalledOnce();
-    expect(onBlur).toHaveBeenCalledOnce();
-    expect(onFocus).toHaveBeenCalledTimes(2);
+    expect(onBlur).not.toHaveBeenCalled();
+    expect(onFocus).toHaveBeenCalledOnce();
     expect(input).toHaveFocus();
   });
 

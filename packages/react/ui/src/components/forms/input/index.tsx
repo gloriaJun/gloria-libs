@@ -159,6 +159,9 @@ const DefaultInput = forwardRef<HTMLInputElement, InputProps>(function Input(
             className="ui-field__clear"
             type="button"
             aria-label={clearLabel}
+            onMouseDown={(event) => {
+              if (event.button === 0) event.preventDefault();
+            }}
             onClick={() => {
               onClear?.();
               inputRef.current?.focus();

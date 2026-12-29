@@ -128,9 +128,9 @@ it('mounts unscoped portals after hydration and unmounts only their own children
 it('retains only the last three global messages and removes the queue when idle', () => {
   vi.useFakeTimers();
   act(() => ['one', 'two', 'three', 'four'].forEach(toast));
-  expect(screen.getByRole('status')).toHaveTextContent('fourthreetwo');
+  expect(screen.getByRole('status')).toHaveTextContent(/^fourthreetwo$/);
   act(() => vi.advanceTimersByTime(3000));
-  expect(screen.getByRole('status')).toHaveTextContent('fourthree');
+  expect(screen.getByRole('status')).toHaveTextContent(/^fourthree$/);
   act(() => vi.advanceTimersByTime(6000));
   expect(screen.queryByRole('status')).toBeNull();
 });

@@ -29,9 +29,16 @@ test('each public component stylesheet resolves its tokens without a Tailwind bu
   }
 });
 
+test('the public token stylesheet loads the theme colors', () => {
+  const tokens = import.meta.resolve('@glibs/styles/tokens.css');
+  const themeColors = new URL('./themes/colors.css', tokens).href;
+  assert.ok(loadStylesheet(tokens).has(themeColors));
+});
+
 test('Pagination and SearchBar can be styled independently of the React package', () => {
   const button = import.meta.resolve('@glibs/styles/components/button.css');
   const field = import.meta.resolve('@glibs/styles/components/field.css');
+  const input = import.meta.resolve('@glibs/styles/components/input.css');
   const search = loadStylesheet(
     import.meta.resolve('@glibs/styles/components/search-bar.css'),
   );
@@ -40,5 +47,6 @@ test('Pagination and SearchBar can be styled independently of the React package'
   );
   assert.ok(search.has(button));
   assert.ok(search.has(field));
+  assert.ok(search.has(input));
   assert.ok(pagination.has(button));
 });

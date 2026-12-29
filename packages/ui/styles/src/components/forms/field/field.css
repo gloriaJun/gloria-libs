@@ -32,6 +32,7 @@
 }
 
 .ui-field__box {
+  box-sizing: border-box;
   position: relative;
   display: flex;
   align-items: center;

@@ -162,13 +162,11 @@ describe('Pagination', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
-  it('Escape나 편집 영역 이탈, 외부 페이지 변경 시 입력을 되돌린다', async () => {
+  it('Escape나 편집 영역 이탈 시 입력을 되돌린다', async () => {
     const user = userEvent.setup();
     const onPageChange = vi.fn();
 
-    const { rerender } = render(
-      <Pagination page={2} totalPages={12} onPageChange={onPageChange} />,
-    );
+    render(<Pagination page={2} totalPages={12} onPageChange={onPageChange} />);
 
     const input = screen.getByRole('textbox', { name: '현재 페이지' });
     await user.click(input);
@@ -185,18 +183,41 @@ describe('Pagination', () => {
       screen.queryByRole('button', { name: '이동' }),
     ).not.toBeInTheDocument();
     expect(onPageChange).not.toHaveBeenCalled();
-
-    await user.click(input);
-    fireEvent.change(input, { target: { value: '9' } });
-    rerender(
-      <Pagination page={3} totalPages={10} onPageChange={onPageChange} />,
-    );
-    expect(input).toHaveValue('3');
-    expect(input).toHaveAccessibleDescription('전체 10쪽');
-    expect(
-      screen.queryByRole('button', { name: '이동' }),
-    ).not.toBeInTheDocument();
   });
+
+  it.each([
+    ['현재 쪽', 3, 12],
+    ['전체 쪽 수', 2, 10],
+    ['현재 쪽과 전체 쪽 수', 3, 10],
+  ])(
+    '%s 값이 외부에서 변경되면 편집 중인 값을 되돌린다',
+    async (_, page, totalPages) => {
+      const user = userEvent.setup();
+      const onPageChange = vi.fn();
+
+      const { rerender } = render(
+        <Pagination page={2} totalPages={12} onPageChange={onPageChange} />,
+      );
+
+      const input = screen.getByRole('textbox', { name: '현재 페이지' });
+      await user.click(input);
+      fireEvent.change(input, { target: { value: '9' } });
+      expect(input).toHaveValue('9');
+
+      rerender(
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          onPageChange={onPageChange}
+        />,
+      );
+
+      expect(input).toHaveValue(String(page));
+      expect(input).toHaveAccessibleDescription(`전체 ${totalPages}쪽`);
+      await user.keyboard('{Enter}');
+      expect(onPageChange).not.toHaveBeenCalled();
+    },
+  );
 
   it('위·아래 키는 범위 안에서 입력값만 한 쪽씩 바꾸고 좌우 키는 커서를 움직인다', async () => {
     const user = userEvent.setup();
