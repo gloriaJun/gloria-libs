@@ -1,0 +1,104 @@
+name: Validation
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validation:
+    name: Validation
+    runs-on: ubuntu-latest
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - id: plan
+        name: Select validation scope
+        env:
+          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node .github/scripts/validation.mjs
+
+      - name: Install dependencies
+        if: steps.plan.outputs.install == 'true'
+        run: |
+          npm install --global corepack@0.37.0
+          corepack enable pnpm
+          pnpm install --frozen-lockfile
+
+      - name: Check workflow scripts
+        if: fromJSON(steps.plan.outputs.scope).workflow
+        run: |
+          node --test .github/scripts/*.test.mjs
+          pnpm exec eslint .github/scripts
+
+      - name: Lint shared configuration
+        if: fromJSON(steps.plan.outputs.scope).full
+        run: pnpm lint:root
+
+      - name: Validate packages
+        if: steps.plan.outputs.install == 'true'
+        env:
+          VALIDATION_SCOPE: ${{ steps.plan.outputs.scope }}
+        run: node .github/scripts/validation.mjs
+
+      - id: upload
+        name: Upload Storybook
+        if: fromJSON(steps.plan.outputs.scope).storybook && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storybook-${{ github.run_attempt }}
+          path: apps/storybook/storybook-static
+          if-no-files-found: error
+          retention-days: 1
+
+  preview:
+    name: Storybook Preview
+    needs: validation
+    if: needs.validation.outputs.artifact != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.validation.outputs.artifact }}
+          merge-multiple: true
+          path: apps/storybook/storybook-static
+
+      - id: publish
+        name: Publish Storybook
+        uses: chromaui/action@b89b03bdfe16d94ac5117dde8d322d02d278d9ff # v19.0.3
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          workingDir: apps/storybook
+          storybookBuildDir: storybook-static
+          onlyChanged: false
+
+      - name: Report publication
+        if: steps.publish.outcome == 'success'
+        env:
+          STORYBOOK_URL: ${{ steps.publish.outputs.storybookUrl }}
+          BUILD_URL: ${{ steps.publish.outputs.buildUrl }}
+        run: printf '[Storybook](%s) · [Chromatic build](%s)\n' "$STORYBOOK_URL" "$BUILD_URL" >> "$GITHUB_STEP_SUMMARY"
