@@ -2,19 +2,17 @@
 
 ## Validation
 
-[validation.yml](validation.yml) selects checks based on the files that changed.
+[validation.yml](validation.yml) selects checks based on the files changed in a pull request targeting `main`.
 
 ### Workflow overview
 
 ```mermaid
 flowchart TD
     PR[PR targeting main] --> V[Validation · Run selected checks]
-    M[Push to main] --> V
-    V -->|Checks failed or Storybook build skipped| S[Skip publication]
-    V -->|Checks passed and Storybook built| C{Publish Storybook?}
-    C -->|Same-repository PR| P[Chromatic · PR preview]
-    C -->|Commit matches main HEAD before upload| D[Chromatic · Publish main]
-    C -->|Fork PR or superseded commit| S
+    V -->|Checks passed and Storybook built| C{PR from this repository?}
+    V -->|Checks failed or Storybook build skipped| S[Skip preview]
+    C -->|Yes| P[Chromatic · PR preview]
+    C -->|No| S
 ```
 
 ### Validation matrix
@@ -33,5 +31,20 @@ flowchart TD
 
 - **Mixed changes** trigger the combined [checks for each file type](../scripts/validation.mjs).
 - **Parallel execution** follows the [Turbo task graph](../../turbo.json). Turbo runs independent tasks concurrently and builds prerequisites before dependent tasks.
-- **Full validation** also runs when the workflow cannot compare commits or cannot confirm that `Validation` passed on the previous tip of `main` before a push.
-- **Publication retries** apply only to `main`. If publication fails or a newer commit supersedes the build, the next push to `main` retries publication.
+- **Full validation** also runs when the workflow cannot compare commits.
+
+## Deployment
+
+On pushes to `main`, [deployment.yml](deployment.yml) builds only Storybook when the changes require a Storybook build in the matrix above. It skips the package checks already run on the PR.
+
+```mermaid
+flowchart TD
+    M[Push to main] --> C{Storybook changed or publication pending?}
+    C -->|Yes| B[Build Storybook]
+    C -->|No| S[Skip publication]
+    B --> H{Commit still at the tip of main?}
+    H -->|Yes| D[Chromatic · Publish main]
+    H -->|No| S
+```
+
+The workflow also builds Storybook on the first deployment or when it cannot compare commits. If publication fails or a newer commit supersedes the build, the next push to `main` retries publication.

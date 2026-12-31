@@ -3,16 +3,13 @@ name: Validation
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
 
 permissions:
-  actions: read
   contents: read
 
 concurrency:
   group: validation-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   validation:
@@ -35,8 +32,7 @@ jobs:
       - id: plan
         name: Select validation scope
         env:
-          GH_TOKEN: ${{ github.event_name == 'push' && github.token || '' }}
-          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
         run: node .github/scripts/validation.mjs
 
       - name: Install dependencies
@@ -64,7 +60,7 @@ jobs:
 
       - id: upload
         name: Upload Storybook
-        if: fromJSON(steps.plan.outputs.scope).storybook && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+        if: fromJSON(steps.plan.outputs.scope).storybook && github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: storybook-${{ github.run_attempt }}
@@ -72,8 +68,8 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  chromatic:
-    name: Chromatic
+  preview:
+    name: Storybook Preview
     needs: validation
     if: needs.validation.outputs.artifact != ''
     runs-on: ubuntu-latest
@@ -91,22 +87,8 @@ jobs:
           merge-multiple: true
           path: apps/storybook/storybook-static
 
-      - id: main
-        name: Check main is still current
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          main_sha=$(gh api "repos/${GITHUB_REPOSITORY}/branches/main" --jq .commit.sha)
-          if [ "$main_sha" = "$GITHUB_SHA" ]; then
-            echo 'current=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'A newer commit is on main. Skipping publication.' >> "$GITHUB_STEP_SUMMARY"
-          fi
-
       - id: publish
         name: Publish Storybook
-        if: github.event_name == 'pull_request' || steps.main.outputs.current == 'true'
         uses: chromaui/action@b89b03bdfe16d94ac5117dde8d322d02d278d9ff # v19.0.3
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}

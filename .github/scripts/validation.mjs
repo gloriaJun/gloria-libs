@@ -4,22 +4,7 @@ import { dirname } from 'node:path';
 
 const checks = ['lint', 'type-check', 'test', 'build'];
 
-export function previousResults(jobs) {
-  const validation = jobs.find((job) => job.name === 'Validation');
-  const chromatic = jobs.find((job) => job.name === 'Chromatic');
-
-  const published = chromatic?.steps?.some(
-    (step) =>
-      step.name === 'Publish Storybook' && step.conclusion === 'success',
-  );
-
-  return {
-    full: validation?.conclusion !== 'success',
-    retry: chromatic?.conclusion !== 'skipped' && !published,
-  };
-}
-
-export function selectValidation(files, { full = false, retry = false } = {}) {
+export function selectValidation(files) {
   const all = {
     full: true,
     workflow: true,
@@ -28,10 +13,10 @@ export function selectValidation(files, { full = false, retry = false } = {}) {
     storybook: true,
   };
 
-  if (full || !files) return all;
+  if (!files) return all;
 
   let workflow = false;
-  let storybook = retry;
+  let storybook = false;
   const affected = new Set();
   const tasks = new Set();
 
@@ -91,13 +76,8 @@ export function selectValidation(files, { full = false, retry = false } = {}) {
   };
 }
 
-function readScope() {
-  const {
-    TURBO_SCM_BASE: base,
-    GITHUB_SHA: head,
-    GITHUB_REPOSITORY,
-    GITHUB_EVENT_NAME,
-  } = process.env;
+export function readScope() {
+  const { TURBO_SCM_BASE: base, GITHUB_SHA: head } = process.env;
 
   const read = (command, ...args) =>
     execFileSync(command, args, { encoding: 'utf8' });
@@ -117,30 +97,10 @@ function readScope() {
       .split('\0')
       .filter(Boolean);
 
-    if (GITHUB_EVENT_NAME !== 'push') return selectValidation(files);
-
-    const actions = 'repos/' + GITHUB_REPOSITORY + '/actions';
-
-    const run = read(
-      'gh',
-      'api',
-      actions +
-        '/workflows/validation.yml/runs?branch=main&event=push&per_page=1&head_sha=' +
-        base,
-      '--jq',
-      '.workflow_runs[0].id',
-    ).trim();
-
-    if (!run) return selectValidation(null);
-
-    const { jobs } = JSON.parse(
-      read('gh', 'api', actions + '/runs/' + run + '/jobs'),
-    );
-
-    return selectValidation(files, previousResults(jobs));
+    return selectValidation(files);
   } catch (error) {
     console.warn(
-      'Cannot establish a safe comparison. Running all checks.',
+      'Cannot compare commits. Assuming all files changed.',
       error.message,
     );
 

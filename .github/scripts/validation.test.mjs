@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { previousResults, selectValidation } from './validation.mjs';
+import { selectValidation } from './validation.mjs';
 
 const docs = {
   full: false,
@@ -105,46 +105,5 @@ test('shared or unknown inputs and missing history require every check', () => {
       workflow: true,
       storybook: true,
     });
-  }
-});
-
-test('a failed validation or missing results force a full run', () => {
-  for (const jobs of [[], [{ name: 'Validation', conclusion: 'failure' }]]) {
-    assert.deepEqual(previousResults(jobs), { full: true, retry: true });
-  }
-});
-
-test('failed or superseded publication is retried even on a docs push', () => {
-  const validation = { name: 'Validation', conclusion: 'success' };
-
-  for (const publish of [
-    { conclusion: 'failure' },
-    {
-      conclusion: 'success',
-      steps: [{ name: 'Publish Storybook', conclusion: 'skipped' }],
-    },
-  ]) {
-    const history = previousResults([
-      validation,
-      { name: 'Chromatic', ...publish },
-    ]);
-
-    assert.deepEqual(selectValidation(['README.md'], history), {
-      ...docs,
-      storybook: true,
-    });
-  }
-
-  for (const publish of [
-    { conclusion: 'skipped' },
-    {
-      conclusion: 'success',
-      steps: [{ name: 'Publish Storybook', conclusion: 'success' }],
-    },
-  ]) {
-    assert.deepEqual(
-      previousResults([validation, { name: 'Chromatic', ...publish }]),
-      { full: false, retry: false },
-    );
   }
 });
