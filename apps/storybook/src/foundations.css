@@ -14,15 +14,25 @@
 }
 
 .foundations__palette-table {
+  inline-size: 100%;
   border-collapse: separate;
   border-spacing: var(--ui-space-1);
   text-align: center;
 }
 
-.foundations__palette-table th[scope='row'] {
+.foundations__palette-table th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--gl-background);
   padding-inline-end: var(--ui-space-2);
   text-align: start;
   text-transform: capitalize;
+}
+
+.foundations__palette-table .foundations__swatch {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 3rem;
 }
 
 .foundations__swatch {
@@ -170,12 +180,162 @@ code.foundations__type-sample {
   z-index: var(--ui-z-toast);
 }
 
-.foundations__roles {
-  display: grid;
-  gap: var(--ui-space-4);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+.foundations__colors > section > p {
+  color: var(--gl-muted);
 }
 
-.foundations__roles > div > div {
+.foundations__colors :is(li, .foundations__roles, .foundations__variants) code {
+  font: var(--ui-text-sm) / 1.5 var(--ui-font-data);
+  overflow-wrap: anywhere;
+}
+
+.foundations__base-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--ui-space-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.foundations__base-colors li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--ui-space-3);
+}
+
+.foundations__base-colors .foundations__swatch {
+  grid-row: span 2;
+  inline-size: var(--ui-space-8);
+}
+
+.foundations__roles {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.foundations__roles :is(th, td) {
+  padding: var(--ui-space-3) var(--ui-space-2);
+  text-align: start;
+}
+
+.foundations__roles thead th {
+  font-weight: 600;
+}
+
+.foundations__roles tr {
+  border-block-end: 1px solid var(--gl-border);
+}
+
+.foundations__role-color {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--ui-space-3);
+}
+
+.foundations__role-color .foundations__swatch {
+  grid-row: span 2;
+  inline-size: var(--ui-space-8);
+}
+
+.foundations__role-color code:last-child {
+  color: var(--gl-muted);
+}
+
+.foundations__role-label {
+  display: none;
+}
+
+@media (width < 56rem) {
+  .foundations__roles,
+  .foundations__roles tbody,
+  .foundations__roles tbody :is(tr, th, td) {
+    display: block;
+  }
+
+  .foundations__roles thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .foundations__roles :is(th, td) {
+    padding-inline: 0;
+  }
+
+  .foundations__role-label {
+    display: block;
+    margin-block-end: var(--ui-space-2);
+    font-weight: 600;
+  }
+}
+
+.foundations__roles strong {
+  display: flex;
+  font-weight: 400;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
   padding: var(--ui-space-4) var(--ui-space-2);
+  border-radius: var(--ui-radius-md);
+  text-align: center;
+}
+
+.foundations__colors li code,
+.foundations__variants code {
+  display: block;
+}
+
+.foundations__color-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--docs-item-gap);
+}
+
+.foundations__variants {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--docs-item-gap);
+}
+
+.foundations__variants + .foundations__variants {
+  margin-block-start: calc(var(--docs-subsection-gap) - var(--docs-item-gap));
+}
+
+.foundations__variants h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--ui-text-base);
+  text-transform: capitalize;
+}
+
+.foundations__variants strong {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--ui-h-md);
+  border-radius: calc(var(--ui-h-md) * var(--ui-radius-ratio));
+  margin-block-end: var(--ui-space-2);
+  font-size: var(--ui-size-control);
+  font-weight: 600;
+}
+
+.foundations__variants code:last-child {
+  color: var(--gl-muted);
+}
+
+@media (width < 52rem) {
+  .foundations__variants {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 28rem) {
+  .foundations__variants {
+    grid-template-columns: 1fr;
+  }
 }

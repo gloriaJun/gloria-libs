@@ -4,9 +4,15 @@ import * as Foundations from "./foundations.stories";
 
 <Meta of={Foundations} name="Overview" />
 
+<article className="gl-docs">
+<header>
+
 # Foundations
 
 `@glibs/styles`는 색상, 여백, 서체, 모서리 반경 등 UI를 구성하는 기본 스타일을 디자인 토큰으로 정의한 CSS 패키지입니다.
+
+</header>
+<section>
 
 ## Installation
 
@@ -15,6 +21,9 @@ import * as Foundations from "./foundations.stories";
 ```sh
 pnpm add @glibs/styles
 ```
+
+</section>
+<section>
 
 ## Usage
 
@@ -30,9 +39,12 @@ pnpm add @glibs/styles
 @import '@glibs/styles/tokens.css';
 ```
 
+</section>
+<section>
+
 ## Example
 
-디자인 토큰을 사용해 저장 완료 메시지의 색상, 여백, 서체를 지정하는 예제입니다.
+디자인 토큰을 사용해 저장 완료 메시지의 색상, 여백, 서체를 지정하는 예시입니다.
 
 ```html
 <div class="summary">
@@ -54,3 +66,6 @@ pnpm add @glibs/styles
 ```
 
 웹 폰트는 앱에서 직접 불러옵니다. 색상을 변경할 때는 light와 dark 모드에서 일반 텍스트와 배경의 대비가 4.5:1 이상인지 확인합니다.
+
+</section>
+</article>

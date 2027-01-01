@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import type { CSSProperties } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import colors from 'tailwindcss/colors';
 import { Button } from '@glibs/react-ui';
+import { useTheme } from '@glibs/react-ui/theme';
 import { colorRoles } from './color-roles';
 import '@glibs/styles/tokens.css';
 import './foundations.css';
@@ -10,53 +11,245 @@ const meta = { title: 'Foundations' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const baseColors = {
+  background: '화면 배경',
+  surface: '카드·대화상자 배경',
+  foreground: '기본 텍스트·아이콘',
+  muted: '보조 텍스트·아이콘',
+  border: '테두리와 구분선',
+  focus: '키보드 포커스 링',
+};
+
+const roleExamples = {
+  accent: '주요 액션 · 저장',
+  default: '일반 액션 · 취소',
+  success: '성공 · 저장 완료',
+  warning: '주의 · 만료 예정',
+  danger: '위험 · 삭제',
+};
+
+const roleIcons = {
+  accent: 'M4 3h12l4 4v14H4z M8 3v6h7V3 M8 21v-8h8v8',
+  default: 'M6 6l12 12M18 6L6 18',
+  success: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M7 12l3 3 7-7',
+  warning: 'M12 3L2 21h20z M12 10v4 M12 17v.1',
+  danger: 'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
+};
+
+const colorVariants = [
+  { label: '기본', suffix: '' },
+  { label: 'Hover', suffix: '-hover' },
+  { label: 'Active', suffix: '-active' },
+  { label: 'Soft', suffix: '-soft' },
+];
+
 export const Colors: Story = {
-  render: () => (
-    <section className="foundations">
-      <h2>역할별 색상</h2>
-      <p>툴바에서 테마와 색상 모드를 바꾸면 배경색과 글자색이 함께 바뀝니다.</p>
-      <div className="foundations__roles">
-        {colorRoles.map((role) => (
-          <div key={role}>
-            <h3>{role}</h3>
-            {['', '-hover', '-active', '-soft'].map((suffix) => {
-              const token = '--gl-' + role + suffix;
-              const ink =
-                '--gl-' +
-                role +
-                (suffix === '-soft' ? '-soft' : '') +
-                '-foreground';
-              return (
-                <div
-                  key={token}
+  render: () => <ColorsGuide />,
+};
+
+function ColorsGuide() {
+  const { theme, colorScheme } = useTheme();
+  const guide = useRef<HTMLDivElement>(null);
+  const [hexValues, setHexValues] = useState<Record<string, string>>({});
+
+  useLayoutEffect(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) return;
+
+    const readColors = () => {
+      if (!guide.current) return;
+      const values: Record<string, string> = {};
+      for (const sample of guide.current.querySelectorAll('[data-token]')) {
+        // Canvas converts resolved color-mix() values to 8-bit sRGB.
+        context.fillStyle = getComputedStyle(sample).backgroundColor;
+        context.fillRect(0, 0, 1, 1);
+        const { data } = context.getImageData(0, 0, 1, 1);
+        const hex = Array.from(data.slice(0, 3), (channel) =>
+          channel.toString(16).padStart(2, '0'),
+        ).join('');
+        values[sample.getAttribute('data-token')!] = '#' + hex.toUpperCase();
+      }
+      setHexValues(values);
+    };
+
+    readColors();
+    const system =
+      colorScheme === 'system' ? matchMedia('(prefers-color-scheme: dark)') : null;
+    system?.addEventListener('change', readColors);
+    import.meta.hot?.on('vite:afterUpdate', readColors);
+    return () => {
+      system?.removeEventListener('change', readColors);
+      import.meta.hot?.off('vite:afterUpdate', readColors);
+    };
+  }, [theme, colorScheme]);
+
+  return (
+    <div className="gl-docs foundations__colors" ref={guide}>
+      <section>
+        <h2>Base Colors</h2>
+        <p>툴바에서 테마와 색상 모드를 바꿔 화면의 기본 색상을 비교하세요.</p>
+        <ul className="foundations__base-colors" role="list">
+          {Object.entries(baseColors).map(([name, usage]) => (
+            <li key={name}>
+              <span
+                className="foundations__swatch"
+                style={{ backgroundColor: `var(--gl-${name})` }}
+              />
+              <strong>{usage}</strong>
+              <code>--gl-{name}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>Semantic Colors</h2>
+        <p>
+          텍스트와 아이콘에는 배경과 같은 역할의 전경색(<code>-foreground</code>)을
+          사용합니다.
+        </p>
+        <div>
+          <table
+            className="foundations__roles"
+            role="table"
+            aria-label="Semantic Colors"
+          >
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">
+                  사용 예시
+                </th>
+                <th scope="col" role="columnheader">
+                  Background
+                </th>
+                <th scope="col" role="columnheader">
+                  Foreground
+                </th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {colorRoles.map((role) => (
+                <tr role="row" key={role}>
+                  <th scope="row" role="rowheader">
+                    <span className="foundations__role-label" aria-hidden="true">
+                      사용 예시
+                    </span>
+                    <strong
+                      style={{
+                        backgroundColor: `var(--gl-${role})`,
+                        color: `var(--gl-${role}-foreground)`,
+                      }}
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d={roleIcons[role]} />
+                      </svg>
+                      {roleExamples[role]}
+                    </strong>
+                  </th>
+                  {['', '-foreground'].map((suffix) => {
+                    const token = `--gl-${role}${suffix}`;
+                    return (
+                      <td role="cell" key={token}>
+                        <span className="foundations__role-label" aria-hidden="true">
+                          {suffix ? 'Foreground' : 'Background'}
+                        </span>
+                        <div className="foundations__role-color">
+                          <span
+                            aria-hidden="true"
+                            className="foundations__swatch"
+                            data-token={token}
+                            style={{ backgroundColor: `var(${token})` }}
+                          />
+                          <code>{token}</code>
+                          <code>{hexValues[token]}</code>
+                        </div>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <ColorStates hexValues={hexValues} />
+      <ColorPalette />
+    </div>
+  );
+}
+
+function ColorStates({ hexValues }: { hexValues: Record<string, string> }) {
+  return (
+    <section>
+      <h2>States &amp; Variants</h2>
+      <p>
+        저장(Accent)과 취소(Default) 버튼에 포인터를 올리면 Hover 색상으로,
+        버튼을 누르고 있으면 Active 색상으로 바뀝니다.
+      </p>
+      <div className="foundations__color-actions">
+        <Button variant="solid" color="accent">
+          저장
+        </Button>
+        <Button variant="solid" color="default">
+          취소
+        </Button>
+      </div>
+      <p>
+        아래 예시는 상태별 배경색과 HEX 값을 보여줍니다. 강조도를 낮추려면
+        Soft 배경과 같은 역할의 <code>-soft-foreground</code>를 함께 사용합니다.
+      </p>
+      {colorRoles.map((role) => (
+        <div className="foundations__variants" key={role}>
+          <h3>{role}</h3>
+          {colorVariants.map(({ label, suffix }) => {
+            const token = `--gl-${role}${suffix}`;
+            const foreground = suffix === '-soft' ? token : `--gl-${role}`;
+            return (
+              <div key={token}>
+                <strong
+                  data-token={token}
                   style={{
-                    background: 'var(' + token + ')',
-                    color: 'var(' + ink + ')',
+                    backgroundColor: `var(${token})`,
+                    color: `var(${foreground}-foreground)`,
                   }}
                 >
-                  <code>{token}</code>
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </div>
+                  {label}
+                </strong>
+                <code>{token}</code>
+                <code>{hexValues[token]}</code>
+              </div>
+            );
+          })}
+        </div>
+      ))}
     </section>
-  ),
-};
+  );
+}
 
 const colorFamilies = Object.entries(colors)
   .filter(([, shades]) => typeof shades === 'object')
   .map(([family]) => family);
 const colorSteps = Object.keys(colors.gray);
 
-export const Palette: Story = {
-  name: 'Color Palette',
-  render: () => (
-    <section className="foundations" aria-label="Color Palette">
+function ColorPalette() {
+  return (
+    <section aria-label="Color Palette">
+      <h2>Color Palette</h2>
       <p>
-        Tailwind의 기본 팔레트를 색 계열과 명도 단계로 비교합니다. 예를 들어
-        Violet 500은 <code>--ui-palette-violet-500</code>입니다.
+        새 테마를 만들 때 Tailwind 기본 색상을 계열과 명도별로 비교하세요.
+        예를 들어 Violet 500은 <code>--ui-palette-violet-500</code>입니다.
       </p>
       <ul className="foundations__palette-solids" role="list">
         {['black', 'white'].map((color) => {
@@ -111,8 +304,8 @@ export const Palette: Story = {
         </table>
       </div>
     </section>
-  ),
-};
+  );
+}
 
 const typographySamples = [
   { label: 'H1', element: 'h1', size: '4xl', dimensions: '36px / 40px' },

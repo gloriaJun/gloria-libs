@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/react';
 import { ThemeProvider } from '@glibs/react-ui/theme';
 import '@glibs/styles/tokens.css';
 import '@glibs/styles/color-scheme.css';
+import '../src/styles/docs.css';
 
 const preview: Preview = {
   globalTypes: {

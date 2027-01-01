@@ -1,0 +1,100 @@
+.sbdocs.sbdocs-content:has(> .gl-docs),
+.gl-docs {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+.gl-docs {
+  --docs-section-gap: 4rem;
+  --docs-subsection-gap: 2rem;
+  --docs-heading-gap: 0.5rem;
+  --docs-example-gap: 1.25rem;
+  --docs-item-gap: 1rem;
+  --docs-title-gap: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--docs-section-gap);
+}
+
+.gl-docs > :is(header, section) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--docs-item-gap);
+}
+
+.gl-docs > header {
+  gap: var(--docs-title-gap);
+}
+
+.gl-docs > :is(header, section) > :is(h1, h2, h3, p, pre, table, :where(.docblock-source)) {
+  margin: 0;
+}
+
+.gl-docs > :is(header, section) > :is(h1, h2, h3) {
+  font-family: var(--ui-font-ui);
+  font-weight: 700;
+  line-height: 1.3;
+  border: 0;
+  padding: 0;
+}
+
+.gl-docs > header > h1 {
+  font-size: var(--ui-text-4xl);
+}
+
+.gl-docs > section > h2 {
+  font-size: var(--ui-text-2xl);
+}
+
+.gl-docs > section > h3 {
+  font-size: var(--ui-text-xl);
+}
+
+.gl-docs > :is(header, section) > p {
+  font: var(--ui-text-base) / 1.6 var(--ui-font-ui);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.gl-docs > section > :is(h2, h3) + p {
+  margin-block-start: calc(var(--docs-heading-gap) - var(--docs-item-gap));
+}
+
+.gl-docs > section > p:has(+ :is(div, pre, table, ul, ol, figure)) {
+  margin-block-end: calc(var(--docs-example-gap) - var(--docs-item-gap));
+}
+
+.gl-docs > :is(header, section) > p > code {
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  padding: 0.1em 0.3em;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  color: inherit;
+  font: 0.9em / 1.5 var(--ui-font-data);
+}
+
+.gl-docs > section > :is(pre, .docblock-source) {
+  min-inline-size: 0;
+  overflow-x: auto;
+  border-radius: var(--ui-radius-md);
+}
+
+.gl-docs > section > table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.gl-docs > section > table :is(th, td) {
+  padding: var(--ui-space-2) var(--ui-space-3);
+  text-align: start;
+}
+
+@media (width < 40rem) {
+  .gl-docs {
+    --docs-section-gap: 2.5rem;
+    --docs-subsection-gap: 1.5rem;
+    --docs-example-gap: 1rem;
+    --docs-title-gap: 1rem;
+  }
+}
